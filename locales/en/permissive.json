@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "Why Permissive - Curve Linux",
+    "desc": "Why Curve Linux keeps its base repository permissively licensed, how core and extra are separated, and how repoc-lint checks compliance."
+  },
+  "h1": "Why Permissive",
+  "intro": "Curve Linux keeps its base repository (core), installation images, and project-owned tools under permissive licenses such as 0BSD, MIT, ISC, BSD, Zlib, and Apache 2.0. The reason is practical: a base operating system whose C library, compiler runtime, shell, and system utilities are permissively licensed is simpler to audit, link against, and reuse in embedded systems or containers without tracking reciprocal obligations across userland.",
+  "avoids": {
+    "heading": "What this avoids in the base system",
+    "p1": "Mainstream distributions spend a fair amount of effort navigating license boundaries between GPLv2-only, GPLv3, LGPL, and Apache components. Standardizing core libraries such as lovelibc, libc++, compiler-rt, OpenSSL, libretls, and plugd on permissive licenses removes those conflicts from the base dependency graph.",
+    "p2": "Permissive Unix tools also tend to be smaller. Programs like curio, credere, oksh, runit, mdevd, bmake, and repoc have compact C codebases with fewer optional build flags, which makes them easier for a small team to inspect and maintain. When an otherwise permissive upstream tarball ships optional copyleft helper scripts (for example xzgrep in xz), those scripts are disabled at build time so they are not installed."
+  },
+  "boundary": {
+    "heading": "The kernel and the extra repository",
+    "intro": "Curve does not trade away working hardware or everyday desktop software for the sake of ideology. Instead, it draws a clear boundary between the base system and optional packages:",
+    "kernel": "Linux kernel: Curve uses the Linux kernel (GPLv2, with the standard Linux syscall note on UAPI headers). No permissively licensed kernel matches Linux for x86_64 driver coverage, graphics support, wireless hardware, or container primitives, and the syscall ABI provides a well-defined boundary.",
+    "extra": "Extra repository: Software under GPL, LGPL, MPL, or vendor licenses (including Firefox, FFmpeg, PipeWire, WirePlumber, XWayland, elogind, polkit, and proprietary NVIDIA drivers) is packaged in a separate extra repository. Nothing in core may depend on extra at build time or at runtime.",
+    "exceptions": "Small shipped exceptions: Aside from the kernel, core documents only a few narrow exceptions: the Mozilla root CA certificate bundle in /etc/ssl/cert.pem, third-party notices in the Limine BIOS loader, and small BSD-derived diff and patch files inside credere."
+  },
+  "lint": {
+    "heading": "Checking compliance with repoc-lint",
+    "p1": "Recipes in core are checked against the upstream source tree rather than relying on third-party metadata. Every package must declare SPDX license identifiers and install its upstream license files under /usr/share/licenses. During builds and before publication, repoc-lint verifies license fields, confirms notice files are packaged, and walks the dependency graph to make sure core never pulls in a disallowed license or an extra package. Before installing or upgrading anything, repoc also prints the licenses of the packages in the transaction."
+  }
+}

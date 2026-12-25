@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "title": "Arsitektur - Curve Linux",
+    "desc": "Layout hosting Curve Linux, boot Limine dan supervisi runit, kompatibilitas glibc di lovelibc, serta KestrelFS."
+  },
+  "h1": "Arsitektur",
+  "intro": "Curve Linux memisahkan source code, package recipe, dan binary hasil compile di tiga host publik. Di disk, sistem memakai layout merged /usr, boot lewat Limine ke kernel Linux yang sudah memuat KestrelFS secara built-in, lalu menyerahkan PID 1 ke runit.",
+  "hosting": {
+    "heading": "Source code, recipe, dan binary",
+    "th_layer": "Layer",
+    "th_contents": "Isi",
+    "th_location": "Lokasi",
+    "source": {
+      "layer": "Source",
+      "contents": "Software yang di-maintain Curve (lovelibc, curio, credere, repoc, curvewm, runit-curve, curvenet, kestrelfs, plugd, msgc, texforge)"
+    },
+    "recipes": {
+      "layer": "Recipe",
+      "contents": "File PKGBUILD teks biasa, checksum source, deklarasi lisensi SPDX, dan manifest package",
+      "location": "<a href=\"https://gitlab.com/curvelinux/core\">gitlab.com/curvelinux/core</a> dan <a href=\"https://gitlab.com/curvelinux/extra\">extra</a>"
+    },
+    "binaries": {
+      "layer": "Binary dan ISO",
+      "contents": "Arsip package yang di-sign Ed25519, database repo, serta image instalasi UEFI/BIOS",
+      "location": "<a href=\"https://huggingface.co/datasets/curvelinux/curve-bin\">curve-bin</a> dan <a href=\"https://huggingface.co/datasets/curvelinux/extra-bin\">extra-bin</a> di Hugging Face"
+    }
+  },
+  "boot": {
+    "heading": "Boot dan supervisi runit",
+    "intro": "Limine me-load kernel dan initramfs hasil mkinitramfs (isinya oksh, curio, dan modul storage awal). Initramfs me-mount partisi root KestrelFS sebagai read-only lalu switch root ke runit sebagai PID 1, yang menjalankan tiga stage shell:",
+    "stage1": "Stage 1 (/etc/runit/1): me-mount /proc, /sys, /dev, dan /run, menjalankan mdevd coldplug supaya block device siap, menjalankan fsck di root read-only sebelum di-remount read-write, me-load modul yang dikonfigurasi, me-mount entri fstab, lalu mengatur hostname dan default sysctl.",
+    "stage2": "Stage 2 (/etc/runit/2): menjalankan runsvdir di /var/service untuk mengawasi daemon seperti mdevd, syslogd, klogd, seatd, dbus, dhcpcd, wpa_supplicant, openntpd, ly, dan getty, dengan svlogd mencatat log bertimestamp di /var/log/sv.",
+    "stage3": "Stage 3 (/etc/runit/3): menyimpan entropy seed, mematikan sesi desktop dan user supervisor sebelum seatd dan dbus, mematikan system service dan logger, meng-unmount filesystem tambahan, lalu me-remount root sebagai read-only supaya checkpoint terakhir selesai ditulis sebelum halt atau reboot.",
+    "runit_curve": "Package runit-curve menyediakan rsv dan svlog buat system service maupun desktop service per user yang dijalankan oleh runsvdir-user."
+  },
+  "lovelibc": {
+    "heading": "lovelibc dan kompatibilitas glibc",
+    "p1": "Package yang di-compile untuk Curve di-link ke lovelibc lewat dynamic linker native-nya (/usr/lib/ld-lovelibc-x86_64.so.1). Di sistem musl biasa, menjalankan program glibc prebuilt umumnya perlu preload shim eksternal seperti gcompat, yang menyetel LD_PRELOAD lalu memanggil linker musl. Cara itu tidak mempan buat shared library yang tidak punya ELF interpreter sendiri, seperti driver grafis vendor, kecuali library-nya di-patch pakai patchelf.",
+    "p2": "Sebagai gantinya, lovelibc mengimplementasikan interface loader glibc langsung di /lib64/ld-linux-x86-64.so.2 lengkap dengan symlink SONAME standar (libc.so.6, libm.so.6, libpthread.so.0, libdl.so.2, dan library terkait). Binary x86_64 tanpa modifikasi seperti build resmi Firefox, library userspace NVIDIA, dan AppImage bisa berjalan di process space yang sama dengan library Curve native tanpa preload shim maupun GNU glibc."
+  },
+  "kestrelfs": {
+    "heading": "KestrelFS",
+    "p1": "KestrelFS adalah filesystem Linux log-structured 64-bit yang di-compile langsung ke dalam kernel Curve supaya partisi root bisa di-mount tanpa modul eksternal. Metadata dan data ditulis berurutan ke log segment, memakai dual checkpoint bergantian yang di-update secara atomik saat sync dan unmount, mendukung roll-forward recovery setelah mati listrik mendadak, dan mengecek checksum metadata serta data untuk mendeteksi kerusakan storage.",
+    "p2": "Userspace tools di package kestrelfs mencakup mkfs.kestrel, fsck.kestrel, tune.kestrel, dump.kestrel, resize.kestrel, scrub.kestrel, dan defrag.kestrel."
+  }
+}

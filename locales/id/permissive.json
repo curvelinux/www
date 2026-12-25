@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "Kenapa Permisif - Curve Linux",
+    "desc": "Kenapa Curve Linux menjaga repo base tetap berlisensi permisif, pemisahan core dan extra, serta pengecekan dengan repoc-lint."
+  },
+  "h1": "Kenapa Permisif",
+  "intro": "Curve Linux menjaga repo base (core), image instalasi, dan tools buatan proyeknya tetap berlisensi permisif seperti 0BSD, MIT, ISC, BSD, Zlib, dan Apache 2.0. Alasannya praktis: base OS yang C library, compiler runtime, shell, dan system utilities-nya permisif jauh lebih simpel buat diaudit, di-link, dan dipakai ulang di sistem embedded atau container tanpa harus melacak kewajiban copyleft di seluruh userland.",
+  "avoids": {
+    "heading": "Apa yang dihindari di base system",
+    "p1": "Distro mainstream biasanya habis banyak tenaga cuma buat mengurus batas lisensi antara komponen GPLv2-only, GPLv3, LGPL, dan Apache. Dengan menyeragamkan core library seperti lovelibc, libc++, compiler-rt, OpenSSL, libretls, dan plugd ke lisensi permisif, konflik kayak gitu hilang dari permasalahan dasar hubungan dependensi.",
+    "p2": "Unix tools yang permisif juga cenderung lebih kecil. Program seperti curio, credere, oksh, runit, mdevd, bmake, dan repoc punya codebase C yang ringkas punya lebih sedikit opsi build, jadi lebih mudah dicek dan dirawat oleh tim yang kecil. Kalau ada tarball upstream yang permisif tapi ikut membawa helper script opsional berlisensi copyleft (misalnya xzgrep di xz), script itu dimatikan saat build supaya tidak ikut ter-install."
+  },
+  "boundary": {
+    "heading": "Kernel dan repo extra",
+    "intro": "Curve tidak mengorbankan dukungan hardware atau software desktop harian demi ideologi. Batas antara base system dan package opsional dibuat jelas:",
+    "kernel": "Kernel Linux: Curve tetap memakai kernel Linux (GPLv2, dengan catatan syscall Linux standar di UAPI header). Belum ada kernel permisif yang bisa menyaingi Linux untuk dukungan driver x86_64, grafis, wireless, dan container, plus syscall ABI memberi batas yang rapi.",
+    "extra": "Repo extra: Software berlisensi GPL, LGPL, MPL, atau lisensi vendor (termasuk Firefox, FFmpeg, PipeWire, WirePlumber, XWayland, elogind, polkit, dan driver NVIDIA proprietary) dipaketkan di repo extra terpisah. Tidak ada package di core yang boleh bergantung pada extra, baik saat build maupun saat runtime.",
+    "exceptions": "Pengecualian kecil: Selain kernel, core cuma mencatat beberapa pengecualian sempit: bundle sertifikat root CA Mozilla di /etc/ssl/cert.pem, third-party notices di BIOS loader Limine, serta file diff dan patch kecil turunan BSD di dalam credere."
+  },
+  "lint": {
+    "heading": "Cek lisensi dengan repoc-lint",
+    "p1": "Recipe di core dicek langsung ke source tree upstream, bukan cuma percaya metadata pihak ketiga. Setiap package wajib mencantumkan SPDX license identifier dan meng-install file lisensi upstream-nya ke /usr/share/licenses. Saat build maupun sebelum publish, repoc-lint mengecek field lisensi, memastikan file notice ikut masuk package, dan menelusuri dependency graph supaya core tidak pernah menarik lisensi yang dilarang atau package dari extra. Sebelum install atau upgrade, repoc juga menampilkan lisensi tiap package di transaksi tersebut."
+  }
+}

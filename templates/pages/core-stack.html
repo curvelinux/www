@@ -1,0 +1,81 @@
+      <h1>{{h1}}</h1>
+      <p>{{intro}}</p>
+
+      <h2>{{comparison.heading}}</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>{{comparison.th_subsystem}}</th>
+            <th>{{comparison.th_curve}}</th>
+            <th>{{comparison.th_gnu}}</th>
+            <th>{{comparison.th_musl}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{comparison.rows.libc.name}}</td>
+            <td>{{comparison.rows.libc.curve}}</td>
+            <td>{{comparison.rows.libc.gnu}}</td>
+            <td>{{comparison.rows.libc.musl}}</td>
+          </tr>
+          <tr>
+            <td>{{comparison.rows.toolchain.name}}</td>
+            <td>LLVM, Clang, LLD, LLDB, libc++, compiler-rt</td>
+            <td>GCC, GNU binutils, libstdc++, GDB</td>
+            <td>GCC, GNU binutils, libstdc++</td>
+          </tr>
+          <tr>
+            <td>{{comparison.rows.userland.name}}</td>
+            <td>curio, credere, oksh, ee</td>
+            <td>GNU coreutils, grep, findutils, gawk, sed, diffutils, Bash, nano</td>
+            <td>{{comparison.rows.userland.musl}}</td>
+          </tr>
+          <tr>
+            <td>{{comparison.rows.init.name}}</td>
+            <td>{{comparison.rows.init.curve}}</td>
+            <td>systemd</td>
+            <td>{{comparison.rows.init.musl}}</td>
+          </tr>
+          <tr>
+            <td>{{comparison.rows.devices.name}}</td>
+            <td>{{comparison.rows.devices.curve}}</td>
+            <td>{{comparison.rows.devices.gnu}}</td>
+            <td>{{comparison.rows.devices.musl}}</td>
+          </tr>
+          <tr>
+            <td>{{comparison.rows.fs.name}}</td>
+            <td>{{comparison.rows.fs.curve}}</td>
+            <td>e2fsprogs, xfsprogs, btrfs-progs</td>
+            <td>e2fsprogs</td>
+          </tr>
+          <tr>
+            <td>{{comparison.rows.pkg.name}}</td>
+            <td>repoc, bmake, om4, byacc, samurai, msgc, texforge, orsync</td>
+            <td>pacman/apt/dnf, GNU make, m4, bison, gettext, texinfo, rsync</td>
+            <td>{{comparison.rows.pkg.musl}}</td>
+          </tr>
+          <tr>
+            <td>{{comparison.rows.net.name}}</td>
+            <td>dhcpcd, wpa_supplicant, curvenet, openntpd</td>
+            <td>{{comparison.rows.net.gnu}}</td>
+            <td>{{comparison.rows.net.musl}}</td>
+          </tr>
+          <tr>
+            <td>{{comparison.rows.desktop.name}}</td>
+            <td>{{comparison.rows.desktop.curve}}</td>
+            <td>{{comparison.rows.desktop.gnu}}</td>
+            <td>{{comparison.rows.desktop.musl}}</td>
+          </tr>
+          <tr>
+            <td>{{comparison.rows.boot.name}}</td>
+            <td>Limine, OpenPAM, OpenSSH, OpenSSL</td>
+            <td>{{comparison.rows.boot.gnu}}</td>
+            <td>{{comparison.rows.boot.musl}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>{{notes.heading}}</h2>
+      <p>{{notes.p1}}</p>
+      <p>{{notes.p2}}</p>
+      <p>{{notes.p3}}</p>

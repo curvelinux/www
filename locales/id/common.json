@@ -1,0 +1,26 @@
+{
+  "og_locale": "id_ID",
+  "og_image_alt": "Curve Linux — Distro Linux berlisensi permisif",
+  "logo_alt": "Logo Curve Linux",
+  "lang_switch_label": "Pilih bahasa",
+  "nav_aria_label": "Navigasi situs",
+  "top": {
+    "rosetta": "Rosetta Stone",
+    "github": "GitHub",
+    "gitlab_core": "GitLab Core",
+    "gitlab_extra": "GitLab Extra",
+    "core_bin": "Core Binaries",
+    "extra_bin": "Extra Binaries"
+  },
+  "nav": {
+    "index": "Beranda",
+    "permissive": "Kenapa Permisif",
+    "core_stack": "Core Stack",
+    "architecture": "Arsitektur",
+    "desktop": "Desktop",
+    "install": "Instalasi",
+    "packages": "Packages",
+    "faq": "FAQ"
+  },
+  "footer_html": "Hak cipta &copy; 2026 <a href=\"mailto:buhflipexplode@proton.me\">buhflipxplode</a>. Linux&reg; adalah merek dagang terdaftar milik Linus Torvalds di AS dan negara lain."
+}

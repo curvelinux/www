@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "title": "Rosetta Stone - Curve Linux",
+    "desc": "Command comparison mapping common Curve Linux administration, package, service, network, filesystem, and desktop tasks against Debian, Arch, Fedora, and Gentoo."
+  },
+  "h1": "Rosetta Stone",
+  "intro": {
+    "p1": "Curve Linux replaces GNU utilities, glibc, and systemd in the core repository with permissively licensed equivalents alongside its own package, service, network, and bootstrap tools. This page maps common administration and build tasks on Curve Linux side by side against Debian, Arch Linux, Fedora, and Gentoo.",
+    "p2": "Commands that modify disks, packages, network state, or system services assume root privileges via doas or sudo. Core packages are managed with repoc, while optional packages from the extra repository are managed with repoc-extra."
+  },
+  "th_task": "Task",
+  "none_in_base": "none in base",
+  "pkg": {
+    "heading": "Package management",
+    "rows": {
+      "sync_upgrade": "Sync repositories and upgrade system",
+      "install": "Install a package",
+      "remove": "Remove a package and unused dependencies",
+      "search": "Search repositories",
+      "repo_info": "Show repository package details",
+      "installed_info": "Show installed package details",
+      "list_installed": "List installed packages",
+      "owns_file": "Find which package owns a file",
+      "list_files": "List files owned by a package",
+      "verify": "Verify database and installed file integrity",
+      "install_local": "Install a local package archive",
+      "clean_cache": "Clean package cache",
+      "build_recipe": "Build and install from a recipe directory",
+      "build_times": "Inspect compile times and active build progress"
+    }
+  },
+  "init": {
+    "heading": "Init and service supervision",
+    "rows": {
+      "list": "List active services and states",
+      "status": "Check a single service",
+      "control": "Start, stop, restart, or reload a service",
+      "enable": "Enable a service at boot",
+      "disable": "Disable a service",
+      "logs": "Read or follow service logs",
+      "power": "Reboot or power off cleanly"
+    }
+  },
+  "net": {
+    "heading": "Networking, Bluetooth, firewall, time, and privilege",
+    "rows": {
+      "root": "Run a command as root",
+      "net_tui": "Interactive Wi-Fi and network TUI",
+      "wifi_cli": "Scan and connect to Wi-Fi from CLI",
+      "bt_tui": "Interactive Bluetooth TUI",
+      "firewall": "Enable or inspect host firewall",
+      "ntp": "Query or step clock via NTP",
+      "sockets": "Inspect network interfaces and sockets"
+    }
+  },
+  "fs": {
+    "heading": "Filesystem, bootstrap, initramfs, and bootloader",
+    "rows": {
+      "format": "Format root filesystem",
+      "fsck": "Check filesystem offline",
+      "mount": "Mount root filesystem",
+      "bootstrap": "Bootstrap a new system into /mnt",
+      "fstab": "Generate fstab by UUID",
+      "chroot": "Enter chroot with API filesystems mounted",
+      "initramfs": "Rebuild initramfs images",
+      "bootloader": "Install or update UEFI bootloader"
+    }
+  },
+  "stack": {
+    "heading": "Core toolchain, userland, and desktop session",
+    "rows": {
+      "compiler": "System C/C++ compiler, linker, and debugger",
+      "build_tools": "Make, Ninja, M4, and Yacc in core",
+      "userland": "Core command-line utilities and shell",
+      "editor": "Default terminal text editor",
+      "start_session": "Start Wayland or X11 session from TTY",
+      "wm_ctl": "Query window manager, toggle dark/light theme, or log out"
+    }
+  }
+}

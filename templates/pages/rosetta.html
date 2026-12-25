@@ -1,0 +1,429 @@
+      <h1>{{h1}}</h1>
+      <p>{{intro.p1}}</p>
+      <p>{{intro.p2}}</p>
+
+      <h2>{{pkg.heading}}</h2>
+      <div class="table-wrap">
+        <table class="rosetta">
+          <thead>
+            <tr>
+              <th>{{th_task}}</th>
+              <th>Curve Linux</th>
+              <th>Debian</th>
+              <th>Arch</th>
+              <th>Fedora</th>
+              <th>Gentoo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{pkg.rows.sync_upgrade}}</td>
+              <td>repoc -Syu / repoc-extra sync</td>
+              <td>apt update &amp;&amp; apt full-upgrade</td>
+              <td>pacman -Syu</td>
+              <td>dnf upgrade</td>
+              <td>emerge --sync &amp;&amp; emerge -auDN @world</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.install}}</td>
+              <td>repoc -S pkg / repoc-extra install pkg</td>
+              <td>apt install pkg</td>
+              <td>pacman -S pkg</td>
+              <td>dnf install pkg</td>
+              <td>emerge -a pkg</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.remove}}</td>
+              <td>repoc -Rs pkg</td>
+              <td>apt purge --autoremove pkg</td>
+              <td>pacman -Rs pkg</td>
+              <td>dnf remove pkg</td>
+              <td>emerge --deselect pkg &amp;&amp; emerge -ac</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.search}}</td>
+              <td>repoc -Ss query / repoc-extra search query</td>
+              <td>apt search query</td>
+              <td>pacman -Ss query</td>
+              <td>dnf search query</td>
+              <td>emerge -s query</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.repo_info}}</td>
+              <td>repoc -Si pkg / repoc-extra info pkg</td>
+              <td>apt show pkg</td>
+              <td>pacman -Si pkg</td>
+              <td>dnf info pkg</td>
+              <td>emerge -pv pkg</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.installed_info}}</td>
+              <td>repoc -Qi pkg</td>
+              <td>dpkg -s pkg</td>
+              <td>pacman -Qi pkg</td>
+              <td>rpm -qi pkg</td>
+              <td>equery meta pkg</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.list_installed}}</td>
+              <td>repoc -Q</td>
+              <td>dpkg -l</td>
+              <td>pacman -Q</td>
+              <td>rpm -qa</td>
+              <td>qlist -I</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.owns_file}}</td>
+              <td>repoc -Qo /path/to/file</td>
+              <td>dpkg -S /path/to/file</td>
+              <td>pacman -Qo /path/to/file</td>
+              <td>rpm -qf /path/to/file</td>
+              <td>equery belongs /path/to/file</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.list_files}}</td>
+              <td>repoc -Ql pkg</td>
+              <td>dpkg -L pkg</td>
+              <td>pacman -Ql pkg</td>
+              <td>rpm -ql pkg</td>
+              <td>equery files pkg</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.verify}}</td>
+              <td>repoc -Dk / repoc -Qk</td>
+              <td>apt-get check / debsums -c</td>
+              <td>pacman -Dk / pacman -Qk</td>
+              <td>rpm -Va</td>
+              <td>equery check pkg</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.install_local}}</td>
+              <td>repoc -U file.pkg.tar.zst</td>
+              <td>apt install ./file.deb</td>
+              <td>pacman -U file.pkg.tar.zst</td>
+              <td>dnf install ./file.rpm</td>
+              <td>emerge -K =cat/pkg</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.clean_cache}}</td>
+              <td>repoc -Sc</td>
+              <td>apt clean</td>
+              <td>pacman -Sc</td>
+              <td>dnf clean all</td>
+              <td>eclean-dist &amp;&amp; eclean-pkg</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.build_recipe}}</td>
+              <td>repoc-build -c &amp;&amp; repoc -U file.pkg.tar.zst</td>
+              <td>dpkg-buildpackage -us -uc</td>
+              <td>makepkg -si</td>
+              <td>rpmbuild -ba pkg.spec</td>
+              <td>ebuild pkg.ebuild merge</td>
+            </tr>
+            <tr>
+              <td>{{pkg.rows.build_times}}</td>
+              <td>repolop -t pkg / repolop -c</td>
+              <td>{{none_in_base}}</td>
+              <td>{{none_in_base}}</td>
+              <td>{{none_in_base}}</td>
+              <td>genlop -t pkg / genlop -c</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>{{init.heading}}</h2>
+      <div class="table-wrap">
+        <table class="rosetta">
+          <thead>
+            <tr>
+              <th>{{th_task}}</th>
+              <th>Curve Linux</th>
+              <th>Debian</th>
+              <th>Arch</th>
+              <th>Fedora</th>
+              <th>Gentoo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{init.rows.list}}</td>
+              <td>rsv status</td>
+              <td>systemctl list-units --type=service</td>
+              <td>systemctl list-units --type=service</td>
+              <td>systemctl list-units --type=service</td>
+              <td>rc-status</td>
+            </tr>
+            <tr>
+              <td>{{init.rows.status}}</td>
+              <td>rsv status svc</td>
+              <td>systemctl status svc</td>
+              <td>systemctl status svc</td>
+              <td>systemctl status svc</td>
+              <td>rc-service svc status</td>
+            </tr>
+            <tr>
+              <td>{{init.rows.control}}</td>
+              <td>rsv start|stop|restart|reload svc</td>
+              <td>systemctl start|stop|restart|reload svc</td>
+              <td>systemctl start|stop|restart|reload svc</td>
+              <td>systemctl start|stop|restart|reload svc</td>
+              <td>rc-service svc start|stop|restart|reload</td>
+            </tr>
+            <tr>
+              <td>{{init.rows.enable}}</td>
+              <td>rsv enable svc</td>
+              <td>systemctl enable svc</td>
+              <td>systemctl enable svc</td>
+              <td>systemctl enable svc</td>
+              <td>rc-update add svc default</td>
+            </tr>
+            <tr>
+              <td>{{init.rows.disable}}</td>
+              <td>rsv disable svc</td>
+              <td>systemctl disable svc</td>
+              <td>systemctl disable svc</td>
+              <td>systemctl disable svc</td>
+              <td>rc-update del svc default</td>
+            </tr>
+            <tr>
+              <td>{{init.rows.logs}}</td>
+              <td>svlog svc / svlog -f svc</td>
+              <td>journalctl -u svc / journalctl -fu svc</td>
+              <td>journalctl -u svc / journalctl -fu svc</td>
+              <td>journalctl -u svc / journalctl -fu svc</td>
+              <td>tail -f /var/log/messages</td>
+            </tr>
+            <tr>
+              <td>{{init.rows.power}}</td>
+              <td>reboot / poweroff / curve-power-ctl reboot|poweroff</td>
+              <td>systemctl reboot / systemctl poweroff</td>
+              <td>systemctl reboot / systemctl poweroff</td>
+              <td>systemctl reboot / systemctl poweroff</td>
+              <td>reboot / poweroff</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>{{net.heading}}</h2>
+      <div class="table-wrap">
+        <table class="rosetta">
+          <thead>
+            <tr>
+              <th>{{th_task}}</th>
+              <th>Curve Linux</th>
+              <th>Debian</th>
+              <th>Arch</th>
+              <th>Fedora</th>
+              <th>Gentoo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{net.rows.root}}</td>
+              <td>doas cmd / sudo cmd</td>
+              <td>sudo cmd</td>
+              <td>sudo cmd</td>
+              <td>sudo cmd</td>
+              <td>doas cmd / sudo cmd</td>
+            </tr>
+            <tr>
+              <td>{{net.rows.net_tui}}</td>
+              <td>netui</td>
+              <td>nmtui</td>
+              <td>nmtui / iwctl</td>
+              <td>nmtui</td>
+              <td>nmtui</td>
+            </tr>
+            <tr>
+              <td>{{net.rows.wifi_cli}}</td>
+              <td>curvenet wifi list / curvenet wifi connect ssid</td>
+              <td>nmcli dev wifi list / nmcli dev wifi connect ssid</td>
+              <td>iwctl station wlan0 get-networks / connect ssid</td>
+              <td>nmcli dev wifi list / nmcli dev wifi connect ssid</td>
+              <td>wpa_cli / nmcli dev wifi connect ssid</td>
+            </tr>
+            <tr>
+              <td>{{net.rows.bt_tui}}</td>
+              <td>bttui</td>
+              <td>bluetoothctl</td>
+              <td>bluetoothctl</td>
+              <td>bluetoothctl</td>
+              <td>bluetoothctl</td>
+            </tr>
+            <tr>
+              <td>{{net.rows.firewall}}</td>
+              <td>curvenet firewall enable / curvenet firewall status</td>
+              <td>ufw enable / ufw status</td>
+              <td>nft list ruleset</td>
+              <td>firewall-cmd --state / firewall-cmd --list-all</td>
+              <td>rc-service nftables start / nft list ruleset</td>
+            </tr>
+            <tr>
+              <td>{{net.rows.ntp}}</td>
+              <td>sntp pool.ntp.org / rsv restart openntpd</td>
+              <td>timedatectl timesync-status</td>
+              <td>timedatectl timesync-status</td>
+              <td>chronyc tracking / chronyc makestep</td>
+              <td>chronyc tracking / ntpd -gq</td>
+            </tr>
+            <tr>
+              <td>{{net.rows.sockets}}</td>
+              <td>ifconfig / netstat</td>
+              <td>ip addr / ss -tulnp</td>
+              <td>ip addr / ss -tulnp</td>
+              <td>ip addr / ss -tulnp</td>
+              <td>ip addr / ss -tulnp</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>{{fs.heading}}</h2>
+      <div class="table-wrap">
+        <table class="rosetta">
+          <thead>
+            <tr>
+              <th>{{th_task}}</th>
+              <th>Curve Linux</th>
+              <th>Debian</th>
+              <th>Arch</th>
+              <th>Fedora</th>
+              <th>Gentoo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{fs.rows.format}}</td>
+              <td>mkfs.kestrel -L curve /dev/sdX2</td>
+              <td>mkfs.ext4 -L debian /dev/sdX2</td>
+              <td>mkfs.ext4 -L arch /dev/sdX2</td>
+              <td>mkfs.btrfs -L fedora /dev/sdX2</td>
+              <td>mkfs.xfs -L gentoo /dev/sdX2</td>
+            </tr>
+            <tr>
+              <td>{{fs.rows.fsck}}</td>
+              <td>fsck.kestrel -n /dev/sdX2</td>
+              <td>e2fsck -fn /dev/sdX2</td>
+              <td>e2fsck -fn /dev/sdX2</td>
+              <td>btrfs check --readonly /dev/sdX2</td>
+              <td>xfs_repair -n /dev/sdX2</td>
+            </tr>
+            <tr>
+              <td>{{fs.rows.mount}}</td>
+              <td>mount -t kestrel /dev/sdX2 /mnt</td>
+              <td>mount -t ext4 /dev/sdX2 /mnt</td>
+              <td>mount -t ext4 /dev/sdX2 /mnt</td>
+              <td>mount -t btrfs /dev/sdX2 /mnt</td>
+              <td>mount -t xfs /dev/sdX2 /mnt</td>
+            </tr>
+            <tr>
+              <td>{{fs.rows.bootstrap}}</td>
+              <td>curvestrap -K /mnt base</td>
+              <td>debootstrap stable /mnt</td>
+              <td>pacstrap -K /mnt base</td>
+              <td>dnf --installroot=/mnt install @core</td>
+              <td>tar xpvf stage3.tar.xz -C /mnt</td>
+            </tr>
+            <tr>
+              <td>{{fs.rows.fstab}}</td>
+              <td>genfstab -U /mnt &gt;&gt; /mnt/etc/fstab</td>
+              <td>blkid &gt;&gt; /mnt/etc/fstab</td>
+              <td>genfstab -U /mnt &gt;&gt; /mnt/etc/fstab</td>
+              <td>blkid &gt;&gt; /mnt/etc/fstab</td>
+              <td>genfstab -U /mnt &gt;&gt; /mnt/etc/fstab</td>
+            </tr>
+            <tr>
+              <td>{{fs.rows.chroot}}</td>
+              <td>curve-chroot /mnt</td>
+              <td>chroot /mnt</td>
+              <td>arch-chroot /mnt</td>
+              <td>chroot /mnt</td>
+              <td>chroot /mnt</td>
+            </tr>
+            <tr>
+              <td>{{fs.rows.initramfs}}</td>
+              <td>mkinitramfs -P</td>
+              <td>update-initramfs -u -k all</td>
+              <td>mkinitcpio -P</td>
+              <td>dracut --regenerate-all --force</td>
+              <td>dracut --regenerate-all --force</td>
+            </tr>
+            <tr>
+              <td>{{fs.rows.bootloader}}</td>
+              <td>curve-boot install --efi-directory=/boot/efi / curve-boot update</td>
+              <td>grub-install &amp;&amp; update-grub</td>
+              <td>bootctl install / bootctl update</td>
+              <td>grub2-mkconfig -o /boot/grub2/grub.cfg</td>
+              <td>grub-install &amp;&amp; grub-mkconfig -o /boot/grub/grub.cfg</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>{{stack.heading}}</h2>
+      <div class="table-wrap">
+        <table class="rosetta">
+          <thead>
+            <tr>
+              <th>{{th_task}}</th>
+              <th>Curve Linux</th>
+              <th>Debian</th>
+              <th>Arch</th>
+              <th>Fedora</th>
+              <th>Gentoo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{stack.rows.compiler}}</td>
+              <td>clang, clang++, ld.lld, lldb</td>
+              <td>gcc, g++, ld.bfd, gdb</td>
+              <td>gcc, g++, ld.bfd, gdb</td>
+              <td>gcc, g++, ld.bfd, gdb</td>
+              <td>gcc, g++, ld.bfd, gdb</td>
+            </tr>
+            <tr>
+              <td>{{stack.rows.build_tools}}</td>
+              <td>bmake, samu, om4, byacc</td>
+              <td>make, ninja, m4, bison</td>
+              <td>make, ninja, m4, bison</td>
+              <td>make, ninja, m4, bison</td>
+              <td>make, ninja, m4, bison</td>
+            </tr>
+            <tr>
+              <td>{{stack.rows.userland}}</td>
+              <td>curio, credere, oksh</td>
+              <td>GNU coreutils, dash, bash</td>
+              <td>GNU coreutils, bash</td>
+              <td>GNU coreutils, bash</td>
+              <td>GNU coreutils, bash</td>
+            </tr>
+            <tr>
+              <td>{{stack.rows.editor}}</td>
+              <td>ee (Easy Editor)</td>
+              <td>nano</td>
+              <td>nano / vi</td>
+              <td>nano</td>
+              <td>nano</td>
+            </tr>
+            <tr>
+              <td>{{stack.rows.start_session}}</td>
+              <td>startcurve / starty</td>
+              <td>sway / startx</td>
+              <td>sway / startx</td>
+              <td>sway / startx</td>
+              <td>sway / startx</td>
+            </tr>
+            <tr>
+              <td>{{stack.rows.wm_ctl}}</td>
+              <td>curvewm-ctl status / curve-theme toggle / curve-logout</td>
+              <td>gsettings / gnome-session-quit</td>
+              <td>swaymsg / gsettings</td>
+              <td>gsettings / gnome-session-quit</td>
+              <td>swaymsg / gsettings</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>

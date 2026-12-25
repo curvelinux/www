@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "Curve Linux",
+    "desc": "Curve Linux is an independent x86_64 Linux distribution with a permissively licensed userland, LLVM toolchain, runit init, and lovelibc."
+  },
+  "h1": "Curve Linux",
+  "p1": "Curve Linux is an independent x86_64 Linux distribution built around a permissively licensed base system. Aside from the Linux kernel itself, the core repository avoids GNU utilities, glibc, and systemd in favor of small, readable components under BSD, MIT, ISC, Apache, and 0BSD licenses.",
+  "p2": "The system uses lovelibc as its C library, LLVM and Clang as its toolchain, curio and credere for command-line utilities, oksh as the shell, runit for init and service supervision, mdevd for device hotplugging, and KestrelFS as the native root filesystem. Packages are built and installed with repoc.",
+  "p3": "Keeping the base system permissive does not mean cutting off everyday software. Programs under copyleft or vendor licenses, including web browsers, audio servers, media tools, and proprietary NVIDIA graphics drivers, are packaged in a separate extra repository that core never depends on. Because lovelibc provides built-in glibc ABI compatibility, prebuilt Linux binaries and vendor libraries can run directly on the host.",
+  "docs": {
+    "heading": "Documentation",
+    "p1": "If you are curious why the base system is structured this way, start with <a href=\"permissive.html\">Why Permissive</a> and <a href=\"core-stack.html\">Core Stack</a>. The <a href=\"architecture.html\">Architecture</a> page covers hosting, boot stages, lovelibc, and KestrelFS.",
+    "p2": "For day-to-day use, see <a href=\"install.html\">Installation</a> for live images and disk setup, <a href=\"desktop.html\">Desktop</a> for Wayland, X11, and graphics drivers, and <a href=\"packages.html\">Packages</a> for managing core and extra repositories with repoc."
+  }
+}

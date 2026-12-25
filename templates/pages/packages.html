@@ -1,0 +1,120 @@
+      <h1>{{h1}}</h1>
+      <p>{{intro.p1}}</p>
+      <p>{{intro.p2}}</p>
+
+      <h2>{{locations.heading}}</h2>
+      <ul>
+        <li>{{locations.github}}</li>
+        <li>{{locations.gitlab}}</li>
+        <li>{{locations.hf}}</li>
+      </ul>
+
+      <h2>{{repoc.heading}}</h2>
+      <p>{{repoc.p1}}</p>
+      <pre>repoc -Syu
+repoc -Ss mesa
+repoc -S foot fuzzel
+repoc -R foot
+repoc -Qi lovelibc
+repoc -Qk</pre>
+
+      <h2>{{repoc_extra.heading}}</h2>
+      <p>{{repoc_extra.p1}}</p>
+      <pre>repoc-extra sync
+repoc-extra search firefox
+repoc-extra info nvidia
+repoc-extra install firefox-bin
+repoc-extra install --from-source xorg-xwayland</pre>
+
+      <h2>{{repolop.heading}}</h2>
+      <p>{{repolop.p1}}</p>
+      <pre>repolop -c
+repolop -l
+repolop -t llvm
+repolop -i -v mesa</pre>
+
+      <h2>{{pkgbuild.heading}}</h2>
+      <p>{{pkgbuild.p1}}</p>
+      <pre># SPDX-License-Identifier: 0BSD
+pkgname=hello
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Example C utility packaged for Curve Linux'
+url='https://example.org/hello'
+arch='x86_64'
+license='MIT'
+depends='lovelibc'
+makedepends='clang'
+source="https://example.org/releases/$pkgname-$pkgver.tar.gz"
+sha256sums='0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'
+
+build() {
+	cd "$pkgname-$pkgver" || return 1
+	${CC:-cc} ${CFLAGS:--O2} -ffile-prefix-map="$srcdir=." \
+		-o hello main.c
+}
+
+package() {
+	cd "$pkgname-$pkgver" || return 1
+	install -Dm755 hello "$pkgdir/usr/bin/hello"
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}</pre>
+      <p>{{pkgbuild.p2}}</p>
+      <pre>repoc-lint --repo extra .
+repoc-build -D .
+sudo repoc -U ./hello-1.0.0-1-x86_64.pkg.tar.zst</pre>
+
+      <h2 id="package-browser">{{browser.heading}}</h2>
+      <div id="pkg-app">
+        <noscript>
+          <p>{{browser.noscript}}</p>
+        </noscript>
+
+        <form id="pkg-filter-form" class="pkg-controls" autocomplete="off">
+          <input id="pkg-query" type="search" placeholder="{{browser.search_placeholder}}" aria-label="{{browser.search_aria}}">
+          <select id="pkg-repo" aria-label="{{browser.repo_aria}}">
+            <option value="all">{{browser.all_repos}}</option>
+            <option value="core">core</option>
+            <option value="extra">extra</option>
+          </select>
+          <select id="pkg-license" aria-label="{{browser.license_aria}}">
+            <option value="all">{{browser.all_licenses}}</option>
+          </select>
+          <select id="pkg-bin" aria-label="{{browser.bin_aria}}">
+            <option value="all">{{browser.all_builds}}</option>
+            <option value="bin">{{browser.prebuilt_bin}}</option>
+          </select>
+          <button id="pkg-refresh" type="button" title="{{browser.refresh_title}}">{{browser.refresh}}</button>
+        </form>
+
+        <div id="pkg-status" class="pkg-status">
+          <span id="pkg-count">{{browser.loading_index}}</span>
+          <span id="pkg-cache-info"></span>
+        </div>
+
+        <div id="pkg-error" class="pkg-error pkg-hidden"></div>
+
+        <section id="pkg-detail-view" class="pkg-detail-box pkg-hidden" aria-live="polite"></section>
+
+        <section id="pkg-list-view">
+          <table class="pkg-table">
+            <thead>
+              <tr>
+                <th>{{browser.th_package}}</th>
+                <th>{{browser.th_repo}}</th>
+                <th>{{browser.th_version}}</th>
+                <th>{{browser.th_license}}</th>
+                <th>{{browser.th_binary}}</th>
+              </tr>
+            </thead>
+            <tbody id="pkg-tbody">
+              <tr><td colspan="5">{{browser.loading}}</td></tr>
+            </tbody>
+          </table>
+          <div id="pkg-pager" class="pkg-pager pkg-hidden">
+            <button id="pkg-prev" type="button">{{browser.prev}}</button>
+            <span id="pkg-page-info"></span>
+            <button id="pkg-next" type="button">{{browser.next}}</button>
+          </div>
+        </section>
+      </div>

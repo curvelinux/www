@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "title": "FAQ - Curve Linux",
+    "desc": "Jawaban singkat buat pertanyaan yang sering muncul seputar Curve Linux."
+  },
+  "h1": "FAQ",
+  "intro": "Jawaban singkat buat pertanyaan yang sering muncul. Kalau mau penjelasan lebih panjang, sisa halamannya ada di menu sebelah kiri.",
+  "items": {
+    "why_another": {
+      "q": "Kenapa bikin distro Linux ke-(n+1)?",
+      "a": "Karena tidak ada satu pun dari n distro sebelumnya yang punya kombinasi stack sesuai yang kami mau, mengeluh di sosmed juga tidak akan menghasilkan ISO yang bootable. Tidak ada yang paksa kamu pakai, jadi nambah satu distro lagi cuma untuk menghabiskan waktu luang kami sendiri."
+    },
+    "arch_derived": {
+      "q": "Apakah Curve Linux turunan Arch?",
+      "a": "Bukan. Tidak ada apa pun di Curve yang diambil dari paket binary Arch, bootstrap tarball, maupun pacman. Semuanya dibangun dari nol menggunakan lovelibc, Clang, curio, credere, oksh, dan runit. Recipe build-nya memang mirip PKGBUILD hanya karena fungsi shell biasa jauh lebih enak daripada mengarang dialek YAML baru, dan repoc ditulis dari nol pakai bahasa C99, untuk penggunaan repoc dan repoc-extra memang dibuat mirip pacman dan apt supaya tidak perlu belajar lagi."
+    },
+    "target_audience": {
+      "q": "Curve Linux ini ditujukan buat siapa?",
+      "a": "Utamanya buat yang mau-mau saja. Kalau distro yang kamu pakai sekarang sudah cukup buat kebutuhan harian, mending tetap pakai itu saja."
+    },
+    "why_no_gpl": {
+      "q": "Kenapa software GPL dibuang dari core?",
+      "a": "Karena maunya kami memang base linux tanpa copyleft. Kalau kamu butuh GNU userland, hampir semua distro Linux lain memakainya, atau kamu bisa juga install package-nya dari repo extra."
+    },
+    "kernel_gpl": {
+      "q": "Bukannya kernel Linux juga GPL?",
+      "a": "Mikir kids. Menulis kernel sendiri dengan driver Wi-Fi, Bluetooth, NVMe, dan GPU yang beneran jalan butuh waktu lama, jadi Linux tetap dipakai."
+    },
+    "firefox_nvidia": {
+      "q": "Kok Firefox dan driver NVIDIA proprietary bisa jalan tanpa glibc?",
+      "a": "lovelibc mengatasi path dynamic linker dan symbol glibc secara langsung. Tinggal install lalu jalankan, tidak perlu ritual container segala."
+    },
+    "why_runit": {
+      "q": "Kenapa pakai runit, bukan systemd?",
+      "a": "Kebanyakan proses cuma perlu dijalankan dan sesekali di-restart kalau crash. Ternyata beberapa ratus baris C saja sudah cukup."
+    },
+    "graphical_installer": {
+      "q": "Apakah ada graphical installer?",
+      "a": "Tidak ada. Mengetik sepuluh command di shell cuma butuh sekitar tiga menit dan kamu bisa lihat sendiri apa saja yang kamu lakukan pada storage-mu."
+    },
+    "rust_x11": {
+      "q": "Kenapa ada X11 server yang ditulis pakai Rust?",
+      "a": "Karena yserver permisif, bebas dari bloat warisan Xorg selama empat puluh tahun, dan tetap bisa menjalankan aplikasi dengan akselerasi hardware. Kalau tidak suka, masih ada Wayland sebagai default."
+    },
+    "what_is_kestrelfs": {
+      "q": "Apa itu KestrelFS?",
+      "a": "Filesystem log-structured yang diimbuhkan langsung ke dalam kernel Curve dengan dual checkpoint dan checksum. Tugasnya menyimpan file, yang memang hal utama yang kita minta dari sebuah filesystem."
+    },
+    "three_hosts": {
+      "q": "Kenapa source code di GitHub, recipe di GitLab, dan binary di Hugging Face?",
+      "a": "Tiap host bagus di satu hal dan agak menyebalkan di hal lainnya."
+    },
+    "support": {
+      "q": "Ada yang error. Customer support-nya di mana?",
+      "a": "Di /var/log/sv dan source tree. Kamu juga bisa buka issue kalau tidak keberatan menunggu."
+    },
+    "next_release": {
+      "q": "Kapan rilis berikutnya?",
+      "a": "Setiap kali package di-push. Tanpa jadwal tetap, jadi susah banget buat telat."
+    },
+    "vibe_coded": {
+      "q": "Apakah ini vibe coded?",
+      "a": "Iya. Aneh saja kalau mengira sebaliknya. Hampir tidak ada yang mau merawat proyek sebesar ini sendirian secara manual."
+    },
+    "iso_credentials": {
+      "q": "Username dan password buat live ISO apa?",
+      "a": "User: root<br>Password: curvelive"
+    }
+  }
+}

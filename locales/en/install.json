@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "Installation - Curve Linux",
+    "desc": "Download Curve Linux live images and install Curve Linux to disk using curvestrap, KestrelFS, mkinitramfs, and curve-boot."
+  },
+  "h1": "Installation",
+  "intro": {
+    "p1": "Curve Linux is installed from the command line using shell tools, following a minimal Arch-style workflow. Two x86_64 live images are published in the <a href=\"https://huggingface.co/datasets/curvelinux/curve-bin/tree/main/images\">curve-bin images directory</a> on Hugging Face:",
+    "iso_cli": "curve-linux-x86_64.iso: minimal CLI live image for network installs and servers.",
+    "iso_gui": "curve-linux-livegui-x86_64.iso: live graphical image with curvewm and yserver.",
+    "p2": "Download the image and SHA256SUMS from the same directory, verify the checksum, write the image to a USB drive, and boot it. On the minimal image, log in as root with password curvelive."
+  },
+  "step1": {
+    "heading": "1. Connect to the network",
+    "p1": "Wired Ethernet is brought up automatically by dhcpcd. Check your interfaces and verify internet connectivity with ping.",
+    "p2": "For Wi-Fi, scan and connect with curvenet (or run netui if you prefer a TUI):"
+  },
+  "step2": {
+    "heading": "2. Partition the disk",
+    "p1": "Inspect available disks with lsblk and replace /dev/nvme0n1 below with your target drive. For UEFI, create a GPT label with an EFI system partition (at least 512 MiB) and a root partition using cfdisk. For Legacy BIOS with an MBR table, fdisk is also available."
+  },
+  "step3": {
+    "heading": "3. Format and mount filesystems",
+    "p1": "Format the EFI system partition as FAT32 and the root partition as KestrelFS, then mount the root partition on /mnt and the EFI partition on /mnt/boot/efi."
+  },
+  "step4": {
+    "heading": "4. Bootstrap the system",
+    "p1": "Install the base system, kernel, Limine bootloader, install scripts, and sudo with curvestrap. Add gui for the Wayland and yserver desktop stack (curvewm, curve-shell, foot, fuzzel, ly, seatd, dbus) or base-devel for compilers and build tools. Then generate /mnt/etc/fstab and enter the new root with curve-chroot.",
+    "comment_gui": "Or include the desktop stack:"
+  },
+  "step5": {
+    "heading": "5. Timezone, clock, locale, and hostname",
+    "p1": "Link your timezone from /usr/share/zoneinfo and sync the hardware clock.",
+    "p2": "Set your locale in /etc/locale.conf and your hostname in /etc/hostname. Curve Linux uses lovelibc, which supports UTF-8 locales directly without running locale-gen."
+  },
+  "step6": {
+    "heading": "6. Root password, user account, and sudo",
+    "p1": "Set the root password and create a regular user in the wheel, video, audio, input, and seat groups.",
+    "p2": "The sudo package enables the wheel group in /etc/sudoers by default (%wheel ALL=(ALL:ALL) ALL). To review or add per-user rules, edit /etc/sudoers with visudo or add a file under /etc/sudoers.d/."
+  },
+  "step7": {
+    "heading": "7. Enable services",
+    "p1": "Enable networking with rsv. If you installed the gui group, also enable dbus, seatd, and the ly login manager.",
+    "comment_desktop": "For desktop installs:"
+  },
+  "step8": {
+    "heading": "8. Initramfs and bootloader",
+    "p1": "Generate the initramfs for all installed kernels and install Limine to the EFI system partition (or use --bios /dev/sdX for Legacy BIOS). Then leave the chroot, unmount /mnt, and reboot."
+  },
+  "step9": {
+    "heading": "9. Post-boot desktop, Bluetooth, and audio",
+    "p1": "After rebooting, log in at ly to launch curvewm (or run startcurve from a TTY). Optional extra packages such as BlueZ Bluetooth and PipeWire audio can be installed with repoc-extra:"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Packages - Curve Linux",
+    "desc": "Cari package core dan extra Curve Linux, cek metadata PKGBUILD dan signed binary, serta cara pakai repoc, repolop, dan repoc-extra."
+  },
+  "h1": "Packages",
+  "intro": {
+    "p1": "Curve Linux membagi software ke dalam dua repo: core dan extra. Repo core berisi kernel Linux beserta base userland, toolchain, networking, dan komponen desktop yang berlisensi permisif. Package di core tidak pernah bergantung pada package di extra.",
+    "p2": "Repo extra menampung aplikasi dan library opsional berlisensi copyleft atau vendor, termasuk web browser, audio server, media tools, xorg-xwayland, dan driver NVIDIA proprietary."
+  },
+  "locations": {
+    "heading": "Lokasi source, recipe, dan binary",
+    "github": "Repo source code untuk program yang dirawat Curve ada di <a href=\"https://github.com/curvelinux\">GitHub</a>.",
+    "gitlab": "Package recipe ada di grup Curve Linux di GitLab: <a href=\"https://gitlab.com/curvelinux/core\">curvelinux/core</a> dan <a href=\"https://gitlab.com/curvelinux/extra\">curvelinux/extra</a>.",
+    "hf": "Signed binary package dan live ISO di-host di Hugging Face pada <a href=\"https://huggingface.co/datasets/curvelinux/curve-bin\">curve-bin</a> untuk core dan <a href=\"https://huggingface.co/datasets/curvelinux/extra-bin\">extra-bin</a> untuk extra. Semua package di-sign dengan key Ed25519 yang diverifikasi oleh repoc."
+  },
+  "repoc": {
+    "heading": "Mengelola core package dengan repoc",
+    "p1": "Package di core di-install, di-upgrade, dan dicek pakai repoc. Sync database dan upgrade package yang ter-install, cari package, install atau hapus, atau verifikasi file yang ter-install:"
+  },
+  "repoc_extra": {
+    "heading": "Mengelola extra package dengan repoc-extra",
+    "p1": "Package dari extra dikelola pakai repoc-extra. Secara default, repoc-extra mengambil signed prebuilt binary dari extra-bin di Hugging Face dan fallback ke recipe GitLab kalau perlu. Tambahkan --from-source kalau mau compile recipe secara lokal."
+  },
+  "repolop": {
+    "heading": "Cek durasi build dengan repolop",
+    "p1": "Saat compile package secara lokal pakai repoc-build atau repoc-extra, repolop membaca log waktu build untuk menampilkan build yang sedang berjalan beserta estimasi sisa waktunya, plus riwayat durasi compile dan ringkasan per fase."
+  },
+  "pkgbuild": {
+    "heading": "Menulis dan build PKGBUILD",
+    "p1": "Recipe package Curve Linux adalah file PKGBUILD POSIX shell yang dijalankan oleh oksh. Daftar metadata seperti depends, makedepends, source, dan sha256sums ditulis sebagai string petik tunggal yang dipisah spasi, bukan array Bash. Setiap package wajib meng-install file lisensi upstream-nya ke /usr/share/licenses/$pkgname/.",
+    "p2": "Simpan recipe sebagai PKGBUILD di direktorinya sendiri, lint sesuai aturan repo tujuan, build package pakai repoc-build, lalu install arsip hasilnya dengan repoc -U:"
+  },
+  "browser": {
+    "heading": "Package browser",
+    "noscript": "Aktifkan JavaScript untuk mencari package langsung di halaman ini, atau lihat langsung repo-nya di <a href=\"https://gitlab.com/curvelinux/core\">GitLab Core</a>, <a href=\"https://gitlab.com/curvelinux/extra\">GitLab Extra</a>, <a href=\"https://huggingface.co/datasets/curvelinux/curve-bin\">curve-bin</a>, dan <a href=\"https://huggingface.co/datasets/curvelinux/extra-bin\">extra-bin</a>.",
+    "search_placeholder": "Cari nama package, lisensi, atau versi...",
+    "search_aria": "Cari package",
+    "repo_aria": "Filter berdasarkan repo",
+    "all_repos": "Semua repo",
+    "license_aria": "Filter berdasarkan lisensi",
+    "all_licenses": "Semua lisensi",
+    "bin_aria": "Filter berdasarkan ketersediaan binary",
+    "all_builds": "Semua build",
+    "prebuilt_bin": "Prebuilt binary",
+    "refresh_title": "Muat ulang metadata dari GitLab dan Hugging Face",
+    "refresh": "Refresh",
+    "loading_index": "Memuat indeks package dari GitLab dan Hugging Face...",
+    "th_package": "Package",
+    "th_repo": "Repo",
+    "th_version": "Versi",
+    "th_license": "Lisensi",
+    "th_binary": "Binary",
+    "loading": "Memuat...",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya"
+  },
+  "pkg": {
+    "pageTitle": "Packages - Curve Linux",
+    "notFoundTitle": "Package tidak ditemukan - Curve Linux",
+    "detailTitleSuffix": " - Curve Linux Packages",
+    "fetchingMetadata": "Mengambil metadata package dari GitLab dan Hugging Face...",
+    "loadFailed": "Gagal memuat metadata package: {error}",
+    "metadataUnavailable": "Metadata tidak tersedia.",
+    "allLicenses": "Semua lisensi",
+    "cachedLocally": "Cache lokal ({time})",
+    "liveFromSources": "Live dari GitLab + HF ({time})",
+    "showingCount": "Menampilkan {shown} dari {total} package",
+    "noMatches": "Tidak ada package yang cocok.",
+    "recipeOnly": "recipe only",
+    "filesCount": "{n} file",
+    "signed": "signed",
+    "pageInfo": "Halaman {page} dari {total}",
+    "backToPackages": "← Kembali ke daftar package",
+    "notFoundCount": "Package tidak ditemukan: {name}",
+    "notFoundBody": "Package dengan nama {name} tidak ditemukan di core maupun extra.",
+    "viewingPackage": "Melihat package: {name} ({repo})",
+    "noBinaryListed": "Belum ada di binary index (build dari recipe GitLab)",
+    "loadingPkgbuild": "Memuat metadata PKGBUILD...",
+    "splitBinaryPkg": "(Split binary package)",
+    "fetchPkgbuildFailed": "Gagal mengambil PKGBUILD ({error})",
+    "viewPkgbuild": "Lihat PKGBUILD",
+    "thDescription": "Deskripsi",
+    "thUpstreamUrl": "Upstream URL",
+    "thLicense": "Lisensi",
+    "thArchitecture": "Arsitektur",
+    "thDepends": "Depends",
+    "thMakedepends": "Makedepends",
+    "thProvides": "Provides",
+    "thConflicts": "Conflicts",
+    "thRecipe": "Recipe",
+    "thSignedBinary": "Signed binary"
+  }
+}

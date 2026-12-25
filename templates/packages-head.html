@@ -1,0 +1,138 @@
+  <style>
+    .pkg-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin: 10px 0 8px 0;
+      padding: 8px 10px;
+      background: #f5f5f5;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+    }
+    .pkg-controls input[type="search"],
+    .pkg-controls select,
+    .pkg-controls button {
+      font-family: inherit;
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid #bbbbbb;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #222222;
+    }
+    .pkg-controls input[type="search"] {
+      flex: 1 1 210px;
+      min-width: 150px;
+    }
+    .pkg-controls button {
+      cursor: pointer;
+      font-weight: bold;
+      color: #444444;
+    }
+    .pkg-controls button:hover {
+      color: #b84a4a;
+      border-color: #d8a0a0;
+      background: #faf5f5;
+    }
+    .pkg-status {
+      font-size: 11px;
+      color: #555555;
+      margin: 4px 0 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pkg-table td.mono,
+    .pkg-detail-table td.mono {
+      font-family: "DejaVu Sans Mono", monospace;
+      font-size: 11px;
+      word-break: break-all;
+    }
+    .pkg-pager {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 16px 0;
+      font-size: 12px;
+    }
+    .pkg-pager button {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      background: #f5f5f5;
+      color: #444444;
+      cursor: pointer;
+    }
+    .pkg-pager button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .pkg-detail-box {
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      padding: 12px 14px;
+      background: #fcfcfc;
+      margin: 10px 0 18px 0;
+    }
+    .pkg-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 10px 0;
+    }
+    .pkg-detail-head h2 {
+      margin: 0;
+      font-size: 17px;
+    }
+    .pkg-detail-table th {
+      width: 150px;
+      white-space: nowrap;
+    }
+    .pkg-dep-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+    }
+    .pkg-raw details {
+      margin-top: 10px;
+    }
+    .pkg-raw summary {
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 12px;
+      color: #444444;
+    }
+    .pkg-raw pre {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #f5f5f5;
+      border: 1px solid #dddddd;
+      border-radius: 4px;
+      max-height: 420px;
+      overflow: auto;
+    }
+    .pkg-install-cmd {
+      padding: 6px 8px;
+      background: #f5f5f5;
+      border: 1px solid #dddddd;
+      border-radius: 4px;
+      margin: 6px 0 10px 0;
+    }
+    .pkg-error {
+      padding: 8px 10px;
+      border: 1px solid #d8a0a0;
+      background: #faf5f5;
+      color: #8f2d2d;
+      border-radius: 4px;
+      margin: 8px 0;
+    }
+    .pkg-hidden {
+      display: none;
+    }
+  </style>

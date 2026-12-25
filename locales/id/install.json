@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "Instalasi - Curve Linux",
+    "desc": "Download live image Curve Linux dan install ke disk pakai curvestrap, KestrelFS, mkinitramfs, dan curve-boot."
+  },
+  "h1": "Instalasi",
+  "intro": {
+    "p1": "Curve Linux di-install dari command line pakai shell tools, mengikuti alur instalasi minimal ala Arch. Dua live image x86_64 tersedia di <a href=\"https://huggingface.co/datasets/curvelinux/curve-bin/tree/main/images\">direktori images curve-bin</a> di Hugging Face:",
+    "iso_cli": "curve-linux-x86_64.iso: live image CLI minimal untuk network install dan server.",
+    "iso_gui": "curve-linux-livegui-x86_64.iso: live image grafis dengan curvewm dan yserver.",
+    "p2": "Download image dan file SHA256SUMS dari direktori yang sama, verifikasi checksum-nya, tulis image ke USB, lalu boot. Di image minimal, login sebagai root dengan password curvelive."
+  },
+  "step1": {
+    "heading": "1. Konek ke jaringan",
+    "p1": "Ethernet kabel otomatis aktif lewat dhcpcd. Cek interface yang tersedia dan pastikan koneksi internet jalan dengan ping.",
+    "p2": "Untuk Wi-Fi, scan dan connect pakai curvenet (atau jalankan netui kalau lebih suka TUI):"
+  },
+  "step2": {
+    "heading": "2. Partisi disk",
+    "p1": "Cek daftar disk pakai lsblk lalu ganti /dev/nvme0n1 di bawah dengan drive tujuanmu. Untuk UEFI, buat tabel partisi GPT berisi partisi EFI System (minimal 512 MiB) dan partisi root pakai cfdisk. Untuk Legacy BIOS dengan tabel MBR, fdisk juga tersedia."
+  },
+  "step3": {
+    "heading": "3. Format dan mount filesystem",
+    "p1": "Format partisi EFI System ke FAT32 dan partisi root ke KestrelFS, lalu mount partisi root ke /mnt dan partisi EFI ke /mnt/boot/efi."
+  },
+  "step4": {
+    "heading": "4. Bootstrap sistem",
+    "p1": "Install base system, kernel, bootloader Limine, install scripts, dan sudo pakai curvestrap. Tambahkan gui untuk stack desktop Wayland dan yserver (curvewm, curve-shell, foot, fuzzel, ly, seatd, dbus) atau base-devel untuk compiler dan build tools. Setelah itu generate /mnt/etc/fstab lalu masuk ke root baru pakai curve-chroot.",
+    "comment_gui": "Atau sekalian stack desktop:"
+  },
+  "step5": {
+    "heading": "5. Timezone, jam, locale, dan hostname",
+    "p1": "Symlink timezone dari /usr/share/zoneinfo lalu sinkronkan hardware clock.",
+    "p2": "Set locale di /etc/locale.conf dan hostname di /etc/hostname. Curve Linux memakai lovelibc yang langsung mendukung locale UTF-8 tanpa perlu menjalankan locale-gen."
+  },
+  "step6": {
+    "heading": "6. Password root, user, dan sudo",
+    "p1": "Set password root dan buat user biasa yang tergabung di grup wheel, video, audio, input, dan seat.",
+    "p2": "Package sudo sudah mengaktifkan grup wheel di /etc/sudoers secara default (%wheel ALL=(ALL:ALL) ALL). Kalau mau cek atau tambah rule per user, edit /etc/sudoers pakai visudo atau buat file baru di bawah /etc/sudoers.d/."
+  },
+  "step7": {
+    "heading": "7. Aktifkan service",
+    "p1": "Aktifkan networking lewat rsv. Kalau tadi install grup gui, aktifkan juga dbus, seatd, dan login manager ly.",
+    "comment_desktop": "Untuk install desktop:"
+  },
+  "step8": {
+    "heading": "8. Initramfs dan bootloader",
+    "p1": "Generate initramfs untuk semua kernel yang ter-install lalu install Limine ke partisi EFI System (atau pakai --bios /dev/sdX untuk Legacy BIOS). Selesai itu, keluar dari chroot, unmount /mnt, lalu reboot."
+  },
+  "step9": {
+    "heading": "9. Setelah boot: desktop, Bluetooth, dan audio",
+    "p1": "Setelah reboot, login di ly untuk masuk ke curvewm (atau jalankan startcurve dari TTY). Package opsional dari extra seperti Bluetooth BlueZ dan audio PipeWire bisa di-install pakai repoc-extra:"
+  }
+}

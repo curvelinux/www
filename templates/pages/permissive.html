@@ -1,0 +1,19 @@
+      <h1>{{h1}}</h1>
+      <p>{{intro}}</p>
+
+      <h2>{{avoids.heading}}</h2>
+      <p>{{avoids.p1}}</p>
+      <p>{{avoids.p2}}</p>
+
+      <h2>{{boundary.heading}}</h2>
+      <p>{{boundary.intro}}</p>
+      <ul>
+        <li>{{boundary.kernel}}</li>
+        <li>{{boundary.extra}}</li>
+        <li>{{boundary.exceptions}}</li>
+      </ul>
+
+      <h2>{{lint.heading}}</h2>
+      <p>{{lint.p1}}</p>
+      <pre>repoc-lint --repo core /path/to/recipe-dir
+repoc-lint --repo core --closure /var/lib/repoc/sync/core.db --table</pre>

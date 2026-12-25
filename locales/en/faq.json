@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "title": "FAQ - Curve Linux",
+    "desc": "Short answers to common questions about Curve Linux."
+  },
+  "h1": "FAQ",
+  "intro": "Short answers to common questions. If you wanted a longer explanation, the rest of the site is in the left menu.",
+  "items": {
+    "why_another": {
+      "q": "Why build the n+1th Linux distribution?",
+      "a": "Because none of the first n had the exact set of trade-offs we wanted, and complaining on the internet does not produce a bootable ISO. Nobody is forced to install it, so the cost of one more existing is mostly our own free time."
+    },
+    "arch_derived": {
+      "q": "Is Curve Linux another Arch-derived distribution?",
+      "a": "No. Nothing in Curve comes from Arch binaries, bootstrap tarballs, or pacman. It was built from scratch around lovelibc, Clang, curio, credere, oksh, and runit. The build recipes look similar to PKGBUILDs mostly because plain shell functions beat inventing another YAML dialect, and repoc was written from scratch in C to read them."
+    },
+    "target_audience": {
+      "q": "Who is Curve Linux meant for?",
+      "a": "Mostly whoever is building it. If your current distribution already does what you need, you should probably stay on it."
+    },
+    "why_no_gpl": {
+      "q": "Why strip GPL software out of core?",
+      "a": "Because we wanted a base system without it. If you want a GNU userland, nearly every other Linux distribution already ships one, or you can install packages from extra."
+    },
+    "kernel_gpl": {
+      "q": "Isn't the Linux kernel GPL?",
+      "a": "Yes. Writing a kernel with working Wi-Fi, Bluetooth, NVMe, and GPU drivers takes longer than a weekend, so Linux stays."
+    },
+    "firefox_nvidia": {
+      "q": "How do Firefox and proprietary NVIDIA drivers work without glibc?",
+      "a": "lovelibc handles the glibc dynamic linker path and symbols directly. You install them and run them; there is no container ritual involved."
+    },
+    "why_runit": {
+      "q": "Why runit instead of systemd?",
+      "a": "Processes mostly need to be started and occasionally restarted when they crash. A few hundred lines of C turned out to be enough for that."
+    },
+    "graphical_installer": {
+      "q": "Is there a graphical installer?",
+      "a": "No. Typing ten commands at a shell prompt takes about three minutes and lets you see what happened to your disk."
+    },
+    "rust_x11": {
+      "q": "Why is there an X11 server written in Rust?",
+      "a": "Because yserver exists, avoids forty years of Xorg baggage, and runs hardware-accelerated applications anyway. Wayland via curvewm is right next to it if you prefer."
+    },
+    "what_is_kestrelfs": {
+      "q": "What is KestrelFS?",
+      "a": "A log-structured filesystem built into the Curve kernel with dual checkpoints and checksums. It stores files, which is the main thing we ask of a filesystem."
+    },
+    "three_hosts": {
+      "q": "Why are sources on GitHub, recipes on GitLab, and binaries on Hugging Face?",
+      "a": "Each host is good at one thing and annoying at the other two."
+    },
+    "support": {
+      "q": "Something broke. Where is customer support?",
+      "a": "In /var/log/sv and the source tree. You can also open an issue if you do not mind waiting."
+    },
+    "next_release": {
+      "q": "When is the next release?",
+      "a": "Whenever packages are pushed. Having no schedule makes it very hard to be late."
+    },
+    "vibe_coded": {
+      "q": "Is this vibe coded?",
+      "a": "Yeah. You would have to be crazy to think otherwise. Almost nobody is willing to maintain a project of this scale alone by hand."
+    },
+    "iso_credentials": {
+      "q": "What is the username and password for ISO?",
+      "a": "User: root<br>Password: curvelive"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "og_locale": "en_US",
+  "og_image_alt": "Curve Linux — Permissive-first Linux distribution",
+  "logo_alt": "Curve Linux logo",
+  "lang_switch_label": "Language switcher",
+  "nav_aria_label": "Site navigation",
+  "top": {
+    "rosetta": "Rosetta Stone",
+    "github": "GitHub",
+    "gitlab_core": "GitLab Core",
+    "gitlab_extra": "GitLab Extra",
+    "core_bin": "Core Binaries",
+    "extra_bin": "Extra Binaries"
+  },
+  "nav": {
+    "index": "Home",
+    "permissive": "Why Permissive",
+    "core_stack": "Core Stack",
+    "architecture": "Architecture",
+    "desktop": "Desktop",
+    "install": "Installation",
+    "packages": "Packages",
+    "faq": "FAQ"
+  },
+  "footer_html": "Copyright &copy; 2026 <a href=\"mailto:buhflipexplode@proton.me\">buhflipxplode</a>. Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries."
+}

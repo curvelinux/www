@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Packages - Curve Linux",
+    "desc": "Browse Curve Linux core and extra packages, inspect live PKGBUILD metadata and signed binaries, and learn how to use repoc, repolop, and repoc-extra."
+  },
+  "h1": "Packages",
+  "intro": {
+    "p1": "Curve Linux divides software into two repositories: core and extra. The core repository contains the Linux kernel and the permissively licensed base userland, toolchain, networking, and desktop components. Packages in core never depend on packages in extra.",
+    "p2": "The extra repository holds optional applications and libraries under copyleft or vendor licenses, including web browsers, audio servers, media tools, xorg-xwayland, and proprietary NVIDIA drivers."
+  },
+  "locations": {
+    "heading": "Where sources, recipes, and binaries live",
+    "github": "Source repositories for Curve-maintained programs live on <a href=\"https://github.com/curvelinux\">GitHub</a>.",
+    "gitlab": "Package recipes live in the Curve Linux group on GitLab: <a href=\"https://gitlab.com/curvelinux/core\">curvelinux/core</a> and <a href=\"https://gitlab.com/curvelinux/extra\">curvelinux/extra</a>.",
+    "hf": "Signed binary packages and live ISOs are hosted on Hugging Face in <a href=\"https://huggingface.co/datasets/curvelinux/curve-bin\">curve-bin</a> for core and <a href=\"https://huggingface.co/datasets/curvelinux/extra-bin\">extra-bin</a> for extra. Packages are signed with Ed25519 keys checked by repoc."
+  },
+  "repoc": {
+    "heading": "Managing core packages with repoc",
+    "p1": "Core packages are installed, upgraded, and queried with repoc. Sync the database and upgrade installed packages, search for packages, install or remove them, or check installed files:"
+  },
+  "repoc_extra": {
+    "heading": "Managing extra packages with repoc-extra",
+    "p1": "Packages from extra are managed with repoc-extra. By default it fetches signed prebuilt binaries from extra-bin on Hugging Face and falls back to GitLab recipes when needed. Pass --from-source to compile a recipe locally instead."
+  },
+  "repolop": {
+    "heading": "Inspecting build times with repolop",
+    "p1": "When compiling packages locally with repoc-build or repoc-extra, repolop reads the build timing logs to show active builds with an estimated time remaining as well as historical compile durations and per-phase summaries."
+  },
+  "pkgbuild": {
+    "heading": "Writing and building a PKGBUILD",
+    "p1": "Curve Linux recipes are POSIX shell PKGBUILD files interpreted by oksh. Metadata lists such as depends, makedepends, source, and sha256sums are single-quoted whitespace-separated strings rather than Bash arrays. Every package must install its upstream license under /usr/share/licenses/$pkgname/.",
+    "p2": "Save the recipe as PKGBUILD in its own directory, lint the recipe against the target repository policy, build the package with repoc-build, and install the resulting archive with repoc -U:"
+  },
+  "browser": {
+    "heading": "Package browser",
+    "noscript": "Enable JavaScript to search packages directly in this page, or browse the live repositories on <a href=\"https://gitlab.com/curvelinux/core\">GitLab Core</a>, <a href=\"https://gitlab.com/curvelinux/extra\">GitLab Extra</a>, <a href=\"https://huggingface.co/datasets/curvelinux/curve-bin\">curve-bin</a>, and <a href=\"https://huggingface.co/datasets/curvelinux/extra-bin\">extra-bin</a>.",
+    "search_placeholder": "Search package name, license, or version...",
+    "search_aria": "Search packages",
+    "repo_aria": "Filter by repository",
+    "all_repos": "All repos",
+    "license_aria": "Filter by license",
+    "all_licenses": "All licenses",
+    "bin_aria": "Filter by binary availability",
+    "all_builds": "All builds",
+    "prebuilt_bin": "Prebuilt binary",
+    "refresh_title": "Reload metadata from GitLab and Hugging Face",
+    "refresh": "Refresh",
+    "loading_index": "Loading package index from GitLab and Hugging Face...",
+    "th_package": "Package",
+    "th_repo": "Repo",
+    "th_version": "Version",
+    "th_license": "License",
+    "th_binary": "Binary",
+    "loading": "Loading...",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "pkg": {
+    "pageTitle": "Packages - Curve Linux",
+    "notFoundTitle": "Package not found - Curve Linux",
+    "detailTitleSuffix": " - Curve Linux Packages",
+    "fetchingMetadata": "Fetching live package metadata from GitLab and Hugging Face...",
+    "loadFailed": "Failed to load package metadata: {error}",
+    "metadataUnavailable": "Metadata unavailable.",
+    "allLicenses": "All licenses",
+    "cachedLocally": "Cached locally ({time})",
+    "liveFromSources": "Live from GitLab + HF ({time})",
+    "showingCount": "Showing {shown} of {total} packages",
+    "noMatches": "No matching packages found.",
+    "recipeOnly": "recipe only",
+    "filesCount": "{n} files",
+    "signed": "signed",
+    "pageInfo": "Page {page} of {total}",
+    "backToPackages": "← Back to packages",
+    "notFoundCount": "Package not found: {name}",
+    "notFoundBody": "No package named {name} was found in core or extra.",
+    "viewingPackage": "Viewing package: {name} ({repo})",
+    "noBinaryListed": "None listed in binary index (build from GitLab recipe)",
+    "loadingPkgbuild": "Loading PKGBUILD metadata...",
+    "splitBinaryPkg": "(Split binary package)",
+    "fetchPkgbuildFailed": "Could not fetch PKGBUILD ({error})",
+    "viewPkgbuild": "View PKGBUILD",
+    "thDescription": "Description",
+    "thUpstreamUrl": "Upstream URL",
+    "thLicense": "License",
+    "thArchitecture": "Architecture",
+    "thDepends": "Depends",
+    "thMakedepends": "Makedepends",
+    "thProvides": "Provides",
+    "thConflicts": "Conflicts",
+    "thRecipe": "Recipe",
+    "thSignedBinary": "Signed binary"
+  }
+}

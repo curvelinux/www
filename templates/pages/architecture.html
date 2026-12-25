@@ -1,0 +1,52 @@
+      <h1>{{h1}}</h1>
+      <p>{{intro}}</p>
+
+      <h2>{{hosting.heading}}</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>{{hosting.th_layer}}</th>
+            <th>{{hosting.th_contents}}</th>
+            <th>{{hosting.th_location}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{hosting.source.layer}}</td>
+            <td>{{hosting.source.contents}}</td>
+            <td><a href="https://github.com/curvelinux">github.com/curvelinux</a></td>
+          </tr>
+          <tr>
+            <td>{{hosting.recipes.layer}}</td>
+            <td>{{hosting.recipes.contents}}</td>
+            <td>{{hosting.recipes.location}}</td>
+          </tr>
+          <tr>
+            <td>{{hosting.binaries.layer}}</td>
+            <td>{{hosting.binaries.contents}}</td>
+            <td>{{hosting.binaries.location}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>{{boot.heading}}</h2>
+      <p>{{boot.intro}}</p>
+      <ul>
+        <li>{{boot.stage1}}</li>
+        <li>{{boot.stage2}}</li>
+        <li>{{boot.stage3}}</li>
+      </ul>
+      <p>{{boot.runit_curve}}</p>
+      <pre>rsv status
+rsv enable --now dhcpcd wpa_supplicant openntpd
+svlog -f mdevd</pre>
+
+      <h2>{{lovelibc.heading}}</h2>
+      <p>{{lovelibc.p1}}</p>
+      <p>{{lovelibc.p2}}</p>
+
+      <h2>{{kestrelfs.heading}}</h2>
+      <p>{{kestrelfs.p1}}</p>
+      <p>{{kestrelfs.p2}}</p>
+      <pre>mkfs.kestrel -L curve-root /dev/nvme0n1p2
+fsck.kestrel -n -f --verify-data /dev/nvme0n1p2</pre>

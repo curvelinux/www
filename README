@@ -1,0 +1,87 @@
+CURVE LINUX WEBSITE
+===================
+
+Source for the Curve Linux website and documentation, hosted at:
+  https://curve.nekoweb.org      (English)
+  https://curve.nekoweb.org/id/  (Indonesian)
+
+The site is built locally into plain static HTML (no client-side framework or
+server-side runtime) using Python 3 stdlib, HTML templates, and per-page JSON
+locale files.
+
+
+DIRECTORY LAYOUT
+----------------
+
+templates/
+  layout.html           Shared page shell (head, nav, topbar, footer)
+  packages-head.html    Extra styles for the package browser page
+  pages/*.html          Language-agnostic HTML content for each page
+
+locales/
+  en/*.json             English strings (common.json + one file per page)
+  id/*.json             Indonesian strings (must match keys in locales/en/)
+
+assets/
+  style.css             Site stylesheet
+  curve-logo.svg        Logo / favicon
+  packages.js           Client-side package browser (GitLab + Hugging Face)
+
+scripts/
+  build.py              Static site generator with locale key parity checks
+  build.sh              Wrapper around build.py
+  check.sh              Validates built HTML, JSON locales, and packages.js
+  deploy.sh             Uploads dist/ to Nekoweb API v2
+  ci-deploy.sh          CI wrapper requiring NEKOWEB_API_KEY
+
+dist/                   Generated static output (not committed)
+
+
+REQUIREMENTS
+------------
+- Python 3
+- POSIX sh and make
+- Optional: node (used by `make check` to syntax-check packages.js)
+- Optional: secret-tool (for local `make deploy` via GNOME Keyring)
+
+
+USAGE
+-----
+Build the site into dist/:
+  make
+
+Build and run all checks (HTML, links, JSON syntax, key parity):
+  make check
+
+Remove generated output:
+  make clean
+
+Deploy locally to Nekoweb (reads NEKOWEB_API_KEY or secret-tool):
+  make deploy
+
+Deploy from CI (requires NEKOWEB_API_KEY in environment):
+  make ci-deploy
+
+
+CI DEPLOYMENT
+-------------------------
+
+Pushes to `main` automatically build, check, and deploy to Nekoweb via
+.github/workflows/deploy.yml.
+
+Configure in GitHub under Settings -> Secrets and variables -> Actions:
+  Secret:   NEKOWEB_API_KEY   (required) Your Nekoweb API key
+  Variable: NEKOWEB_SITE_DIR  (optional) Target directory, defaults to
+                              /curve.nekoweb.org
+
+
+EDITING CONTENT & TRANSLATIONS
+------------------------------
+
+  - Text / translations: edit the corresponding file in locales/en/ and
+    locales/id/.
+      make check 
+    verifies that every locale has identical keys
+    and no unexpanded {{placeholders}}.
+  - Page markup / commands: edit templates/pages/<page>.html once.
+  Changes apply to all languages automatically.

@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Core Stack - Curve Linux",
+    "desc": "Comparison of the Curve Linux core stack against GNU/systemd distributions and musl distributions."
+  },
+  "h1": "Core Stack",
+  "intro": "Most Linux distributions share the same base pieces: glibc, GCC, GNU userland, Bash, and systemd. Musl distributions such as Alpine swap out glibc and GNU coreutils for musl and BusyBox, while keeping GCC and GPL build tools. Curve replaces the base stack with permissively licensed components while keeping compatibility with prebuilt x86_64 Linux binaries.",
+  "comparison": {
+    "heading": "Comparison by subsystem",
+    "th_subsystem": "Subsystem",
+    "th_curve": "Curve Linux Core",
+    "th_gnu": "GNU/systemd distros",
+    "th_musl": "Musl distros",
+    "rows": {
+      "libc": {
+        "name": "C library",
+        "curve": "lovelibc (MIT) with built-in glibc ABI compatibility for prebuilt binaries and NVIDIA drivers",
+        "gnu": "GNU glibc",
+        "musl": "Stock musl (needs external shims or containers for glibc binaries)"
+      },
+      "toolchain": {
+        "name": "Toolchain"
+      },
+      "userland": {
+        "name": "Userland and shell",
+        "musl": "BusyBox and ash"
+      },
+      "init": {
+        "name": "Init and supervision",
+        "curve": "runit and runit-curve (rsv, svlog, runsvdir-user)",
+        "musl": "OpenRC and BusyBox init"
+      },
+      "devices": {
+        "name": "Device handling",
+        "curve": "mdevd and plugd",
+        "gnu": "systemd-udevd and libudev",
+        "musl": "BusyBox mdev or eudev"
+      },
+      "fs": {
+        "name": "Root filesystem",
+        "curve": "KestrelFS (64-bit log-structured Linux filesystem with dual checkpoints, roll-forward recovery, and metadata/data checksums)"
+      },
+      "pkg": {
+        "name": "Packages and build tools",
+        "musl": "apk-tools, GNU make, gettext, and texinfo"
+      },
+      "net": {
+        "name": "Networking and time",
+        "gnu": "NetworkManager, BlueZ, chrony or systemd-timesyncd",
+        "musl": "ifupdown-ng, wpa_supplicant, BusyBox ntpd or chrony"
+      },
+      "desktop": {
+        "name": "Display and desktop",
+        "curve": "ly, curvewm (Wayland and X11), yserver, wlroots, seatd, foot, st",
+        "gnu": "GDM/SDDM, X.Org, Mutter or KWin",
+        "musl": "Optional desktop packages in community repo"
+      },
+      "boot": {
+        "name": "Bootloader and TLS",
+        "gnu": "GRUB, Linux-PAM, OpenSSH, OpenSSL or GnuTLS",
+        "musl": "syslinux or GRUB, OpenSSH, OpenSSL"
+      }
+    }
+  },
+  "notes": {
+    "heading": "Notes on the major pieces",
+    "p1": "Standard musl distributions struggle with prebuilt glibc software such as official Firefox builds, AppImages, and proprietary NVIDIA drivers. lovelibc handles both roles in one library: Curve packages link against native lovelibc, while its built-in glibc ABI compatibility lets prebuilt binaries and vendor graphics libraries run directly on the host.",
+    "p2": "Upstream build systems frequently invoke make, m4, yacc, msgfmt, and makeinfo. Instead of carrying GNU gettext, texinfo, bison, and make in core, Curve ships bmake, om4, byacc, msgc, and texforge so packages can be compiled natively without copyleft build tools.",
+    "p3": "For system management, runit and runit-curve keep services as short shell scripts under runsv, paired with mdevd and plugd for device events. curvenet provides terminal interfaces over dhcpcd and wpa_supplicant, openntpd handles clock synchronization, Limine boots the kernel, and ly starts either curvewm on Wayland or curvewm on yserver for native X11."
+  }
+}

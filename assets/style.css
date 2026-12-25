@@ -1,0 +1,202 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #222222;
+  font-family: Verdana, "DejaVu Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  background: #f5f5f5;
+  border-bottom: 1px solid #d4d4d4;
+  padding: 10px 16px;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #444444;
+  flex-shrink: 0;
+}
+.brand-link svg { display: block; }
+.brand { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-name { font-family: Georgia, "DejaVu Serif", serif; font-size: 24px; color: #444444; }
+.brand-sub { font-size: 11px; font-style: italic; color: #666666; margin-top: 2px; }
+
+.topbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.topbar-links > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #444444;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.topbar-links > a:hover {
+  color: #b84a4a;
+  background: #faf5f5;
+  border-color: #d8a0a0;
+}
+.topbar-links > a.active {
+  color: #222222;
+  background: #e4dddd;
+  border-color: #c2aaaa;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.lang-switch a,
+.lang-switch span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #444444;
+  background: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.lang-switch a + a,
+.lang-switch a + span,
+.lang-switch span + a {
+  border-left: 1px solid #cccccc;
+}
+.lang-switch a:hover {
+  color: #b84a4a;
+  background: #faf5f5;
+}
+.lang-switch .active {
+  color: #222222;
+  background: #e4dddd;
+}
+
+#layout { display: flex; align-items: flex-start; flex: 1; }
+
+#nav {
+  width: 156px;
+  flex-shrink: 0;
+  margin-top: 20px;
+  padding: 0 0 0 14px;
+  box-sizing: border-box;
+}
+#nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#nav li { margin: 0; }
+#nav a {
+  display: block;
+  padding: 6px 10px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: bold;
+  color: #444444;
+  text-decoration: none;
+  background: #f5f5f5;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+#nav a:hover {
+  color: #b84a4a;
+  background: #faf5f5;
+  border-color: #d8a0a0;
+}
+#nav a.active {
+  color: #222222;
+  background: #e4dddd;
+  border-color: #c2aaaa;
+}
+
+#content { flex: 1; min-width: 0; max-width: 860px; padding: 20px 28px 36px 32px; }
+#content.wide { max-width: 1320px; }
+#content.wide > p { max-width: 860px; }
+h1 { font-size: 19px; margin: 0 0 12px 0; }
+h2 { font-size: 15px; margin: 20px 0 8px 0; }
+h3 { font-size: 13px; margin: 14px 0 6px 0; }
+p { margin: 0 0 10px 0; }
+#content a { color: #0055aa; text-decoration: underline; }
+#content a:visited { color: #553388; }
+#content a:hover { color: #b84a4a; }
+ul, ol { margin: 6px 0 12px 22px; padding: 0; }
+li { margin-bottom: 3px; }
+
+table { border-collapse: collapse; margin: 12px 0 16px 0; font-size: 12px; width: 100%; }
+th, td { border: 1px solid #cccccc; padding: 5px 8px; text-align: left; vertical-align: top; }
+th { background: #eeeeee; font-weight: bold; }
+.table-wrap { overflow-x: auto; margin: 12px 0 16px 0; }
+.table-wrap table { margin: 0; min-width: 920px; }
+table.rosetta td:nth-child(n+2) { font-family: "DejaVu Sans Mono", monospace; font-size: 11px; }
+
+pre {
+  margin: 8px 0 12px 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-x: auto;
+}
+
+#footer {
+  background: #f5f5f5;
+  border-top: 1px solid #d4d4d4;
+  padding: 10px 16px;
+  font-size: 11px;
+  color: #666666;
+  text-align: center;
+}
+#footer a {
+  color: #444444;
+  font-weight: bold;
+  text-decoration: none;
+}
+#footer a:hover {
+  color: #b84a4a;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  #topbar { padding: 10px 12px; gap: 8px 12px; }
+  .topbar-links { gap: 5px; }
+  #layout { display: block; }
+  #nav { width: auto; margin-top: 0; padding: 10px 12px 0 12px; }
+  #nav ul { flex-direction: row; flex-wrap: wrap; gap: 5px; }
+  #nav a { text-align: center; padding: 5px 10px; }
+  #content { padding: 16px; }
+}

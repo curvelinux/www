@@ -1,0 +1,73 @@
+      <h1>{{h1}}</h1>
+      <p>{{intro.p1}}</p>
+      <ul>
+        <li>{{intro.iso_cli}}</li>
+        <li>{{intro.iso_gui}}</li>
+      </ul>
+      <p>{{intro.p2}}</p>
+      <pre>sha256sum -c SHA256SUMS</pre>
+
+      <h2>{{step1.heading}}</h2>
+      <p>{{step1.p1}}</p>
+      <pre>ip link
+ping -c 3 8.8.8.8</pre>
+      <p>{{step1.p2}}</p>
+      <pre>curvenet wifi list
+curvenet wifi connect "YourSSID" "YourPassphrase"</pre>
+
+      <h2>{{step2.heading}}</h2>
+      <p>{{step2.p1}}</p>
+      <pre>lsblk
+cfdisk /dev/nvme0n1</pre>
+
+      <h2>{{step3.heading}}</h2>
+      <p>{{step3.p1}}</p>
+      <pre>mkfs.fat -F 32 /dev/nvme0n1p1
+mkfs.kestrel /dev/nvme0n1p2
+mount /dev/nvme0n1p2 /mnt
+mkdir -p /mnt/boot/efi
+mount /dev/nvme0n1p1 /mnt/boot/efi</pre>
+
+      <h2>{{step4.heading}}</h2>
+      <p>{{step4.p1}}</p>
+      <pre>curvestrap /mnt base linux limine curve-install-scripts sudo
+# {{step4.comment_gui}}
+# curvestrap /mnt base gui linux limine curve-install-scripts sudo
+genfstab -U /mnt &gt;&gt; /mnt/etc/fstab
+curve-chroot /mnt</pre>
+
+      <h2>{{step5.heading}}</h2>
+      <p>{{step5.p1}}</p>
+      <pre>ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
+hwclock --systohc</pre>
+      <p>{{step5.p2}}</p>
+      <pre>echo "LANG=en_US.UTF-8" &gt; /etc/locale.conf
+echo "myhost" &gt; /etc/hostname</pre>
+
+      <h2>{{step6.heading}}</h2>
+      <p>{{step6.p1}}</p>
+      <pre>passwd
+useradd -m -G wheel,video,audio,input,seat alice
+passwd alice</pre>
+      <p>{{step6.p2}}</p>
+
+      <h2>{{step7.heading}}</h2>
+      <p>{{step7.p1}}</p>
+      <pre>rsv enable dhcpcd
+# {{step7.comment_desktop}}
+rsv enable dbus seatd ly</pre>
+
+      <h2>{{step8.heading}}</h2>
+      <p>{{step8.p1}}</p>
+      <pre>mkinitramfs -P
+curve-boot install --efi-directory=/boot/efi
+exit
+umount /mnt/boot/efi
+umount /mnt
+reboot</pre>
+
+      <h2>{{step9.heading}}</h2>
+      <p>{{step9.p1}}</p>
+      <pre>sudo repoc-extra sync
+sudo repoc-extra install bluez pipewire wireplumber pipewire-pulse pipewire-alsa
+sudo rsv enable --now bluetoothd</pre>

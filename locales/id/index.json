@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "Curve Linux",
+    "desc": "Curve Linux adalah distro Linux x86_64 independen dengan userland berlisensi permisif, toolchain LLVM, init runit, dan lovelibc."
+  },
+  "h1": "Curve Linux",
+  "p1": "Curve Linux adalah distro Linux x86_64 independen yang dibangun dengan base system berlisensi permisif. Di luar kernel Linux itu sendiri, repo core menghindari GNU coreutils, glibc, dan systemd, lalu menggantinya dengan komponen kecil yang lebih enak dibaca di bawah lisensi BSD, MIT, ISC, Apache, dan 0BSD.",
+  "p2": "Sistem kita memakai lovelibc sebagai C library, LLVM dan Clang sebagai toolchain, curio dan credere untuk command-line utilities, oksh sebagai shell, runit untuk init dan service supervision, mdevd untuk device hotplugging, dan KestrelFS sebagai root filesystem bawaannya. Package di-build dan di-install pakai repoc.",
+  "p3": "Menjaga base system tetap permisif bukan berarti mengorbankan software harian. Program berlisensi copyleft atau proprietary, seperti web browser, audio server, media tools, dan driver grafis NVIDIA proprietary, tetap diunggah di repo extra terpisah yang tidak pernah jadi dependency core. Karena lovelibc punya kompatibilitas ABI glibc secara built-in, prebuilt Linux binary dan library vendor bisa langsung jalan di host.",
+  "docs": {
+    "heading": "Dokumentasi",
+    "p1": "Kalau penasaran kenapa base system-nya disusun seperti ini, mulai baca dari <a href=\"permissive.html\">Kenapa Permisif</a> dan <a href=\"core-stack.html\">Core Stack</a>. Halaman <a href=\"architecture.html\">Arsitektur</a> membahas layout hosting, tahap boot, lovelibc, dan KestrelFS.",
+    "p2": "Untuk pemakaian harian, cek <a href=\"install.html\">Instalasi</a> buat live image dan setup disk, <a href=\"desktop.html\">Desktop</a> buat Wayland, X11, dan driver grafis, serta <a href=\"packages.html\">Packages</a> buat mengelola repo core dan extra pakai repoc."
+  }
+}

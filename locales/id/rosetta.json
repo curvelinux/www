@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "title": "Rosetta Stone - Curve Linux",
+    "desc": "Perbandingan command administrasi, package, service, network, filesystem, dan desktop Curve Linux dibanding Debian, Arch, Fedora, dan Gentoo."
+  },
+  "h1": "Rosetta Stone",
+  "intro": {
+    "p1": "Curve Linux mengganti GNU coreutils, glibc, dan systemd di repo core dengan alternatif berlisensi permisif, ditambah tools buatan sendiri untuk package, service, networking, dan bootstrap. Halaman ini membandingkan command administrasi dan build yang umum dipakai di Curve Linux berdampingan dengan Debian, Arch Linux, Fedora, dan Gentoo.",
+    "p2": "Command yang mengubah disk, package, network, atau system service mengasumsikan punya akses root lewat doas atau sudo. Core package dikelola pakai repoc, sedangkan package yang opsional dari repo extra dikelola pakai repoc-extra."
+  },
+  "th_task": "Tugas",
+  "none_in_base": "tidak ada di base",
+  "pkg": {
+    "heading": "Package management",
+    "rows": {
+      "sync_upgrade": "Sync repo dan upgrade sistem",
+      "install": "Install package",
+      "remove": "Hapus package beserta dependency yang tidak terpakai",
+      "search": "Cari package di repo",
+      "repo_info": "Lihat detail package di repo",
+      "installed_info": "Lihat detail package yang ter-install",
+      "list_installed": "List semua package yang ter-install",
+      "owns_file": "Cari package pemilik suatu file",
+      "list_files": "List file milik suatu package",
+      "verify": "Verifikasi database dan integritas file ter-install",
+      "install_local": "Install arsip package lokal",
+      "clean_cache": "Bersihkan cache package",
+      "build_recipe": "Build dan install dari direktori recipe",
+      "build_times": "Cek durasi compile dan progres build aktif"
+    }
+  },
+  "init": {
+    "heading": "Init dan supervisi service",
+    "rows": {
+      "list": "List service aktif dan statusnya",
+      "status": "Cek status satu service",
+      "control": "Start, stop, restart, atau reload service",
+      "enable": "Enable service saat boot",
+      "disable": "Disable service",
+      "logs": "Baca atau ikuti log service",
+      "power": "Reboot atau poweroff dengan bersih"
+    }
+  },
+  "net": {
+    "heading": "Network, Bluetooth, firewall, waktu, dan hak akses",
+    "rows": {
+      "root": "Jalankan command sebagai root",
+      "net_tui": "TUI Wi-Fi dan network interaktif",
+      "wifi_cli": "Scan dan connect Wi-Fi dari CLI",
+      "bt_tui": "TUI Bluetooth interaktif",
+      "firewall": "Aktifkan atau cek firewall host",
+      "ntp": "Cek atau sinkronkan jam lewat NTP",
+      "sockets": "Cek network interface dan socket"
+    }
+  },
+  "fs": {
+    "heading": "Filesystem, bootstrap, initramfs, dan bootloader",
+    "rows": {
+      "format": "Format root filesystem",
+      "fsck": "Cek filesystem secara offline",
+      "mount": "Mount root filesystem",
+      "bootstrap": "Bootstrap sistem baru ke /mnt",
+      "fstab": "Generate fstab pakai UUID",
+      "chroot": "Masuk chroot dengan API filesystem ter-mount",
+      "initramfs": "Rebuild image initramfs",
+      "bootloader": "Install atau update bootloader UEFI"
+    }
+  },
+  "stack": {
+    "heading": "Core toolchain, userland, dan sesi desktop",
+    "rows": {
+      "compiler": "Compiler C/C++, linker, dan debugger sistem",
+      "build_tools": "Make, Ninja, M4, dan Yacc di core",
+      "userland": "Command-line utilities core dan shell",
+      "editor": "Text editor terminal default",
+      "start_session": "Jalankan sesi Wayland atau X11 dari TTY",
+      "wm_ctl": "Cek window manager, toggle tema gelap/terang, atau logout"
+    }
+  }
+}

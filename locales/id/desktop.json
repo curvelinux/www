@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "Desktop - Curve Linux",
+    "desc": "Sesi desktop di Curve Linux pakai ly, curvewm di Wayland, curvewm-x11 di yserver, curve-shell, curvenet, Mesa, dan driver NVIDIA."
+  },
+  "h1": "Desktop",
+  "intro": {
+    "p1": "Curve Linux menjaga stack grafisnya tetap kecil dan memisahkan sesi Wayland dan X11. Di sistem yang sudah ter-install package desktop, ly menyediakan console display manager di TTY tempat kamu bisa memilih sesi Wayland atau X11 lalu login.",
+    "p2": "Kalau lebih suka tanpa display manager, kedua sesi bisa dijalankan langsung dari login shell. Pastikan service seatd sudah jalan dan user kamu masuk ke grup seat, video, audio, dan input."
+  },
+  "sessions": {
+    "heading": "Sesi Wayland dan X11",
+    "p1": "Sesi Wayland default menjalankan curvewm, compositor kecil yang ditulis di atas wlroots, pixman, fcft, libpng, dan libxkbcommon, dipasangkan dengan foot buat terminal dan fuzzel buat launcher. Kalau perlu menjalankan aplikasi X11 di dalam sesi Wayland, install xorg-xwayland dari repo extra; curvewm otomatis mengaktifkan dukungan XWayland begitu ter-install, atau kamu bisa jalankan yserver secara rootless lewat curvewm -y.",
+    "p2": "Untuk sesi X11 native, starty menjalankan yserver bareng curvewm-x11, pakai st sebagai terminal dan dmenu sebagai launcher. Baik curvewm maupun curvewm-x11 memakai window frameless, sepuluh workspace, layout engine tiga mode (master-stack, gapless, dan floating), plus status bar atas dan keybinding default yang sama sehingga pindah antara Wayland dan X11 tidak mengubah cara kerja window management.",
+    "p3": "Di kedua sesi, curve-shell menyediakan menu aplikasi, quick settings, kalender, wallpaper picker, menu aksi window, dan radial dock di kanan bawah, sementara curve-palette menyediakan command palette yang bisa dicari buat aplikasi ter-install dan aksi desktop. Package curve-themes menangani pergantian mode gelap dan terang lewat curve-theme, langsung memperbarui window manager, curve-shell, terminal foot dan st yang sedang buka, notifikasi, serta aplikasi GTK dan Qt secara bersamaan."
+  },
+  "shortcuts": {
+    "heading": "Shortcut keyboard default",
+    "th_shortcut": "Shortcut",
+    "th_action": "Aksi",
+    "items": {
+      "terminal": "Buka terminal (foot di Wayland, st di X11)",
+      "app_menu": "Buka atau tutup menu aplikasi curve-shell",
+      "quick_settings": "Buka atau tutup quick settings curve-shell",
+      "palette": "Buka command palette (curve-palette, fallback ke fuzzel atau dmenu_run)",
+      "ws_switch": "Pindah ke workspace 1 sampai 10",
+      "ws_move": "Pindahkan window aktif ke workspace 1 sampai 10",
+      "layout": "Ganti mode layout antara master-stack, gapless, dan floating",
+      "focus_cycle": "Pindah fokus antar window di workspace aktif (Alt+J dan Alt+Tab berikutnya, Alt+K sebelumnya)",
+      "master_ratio": "Perkecil atau perbesar rasio split pane master",
+      "master_promote": "Naikkan window aktif ke slot master",
+      "monitor_focus": "Pindah fokus ke monitor sebelumnya atau berikutnya",
+      "monitor_move": "Pindahkan window aktif ke monitor sebelumnya atau berikutnya",
+      "maximize": "Toggle maximize pada window aktif",
+      "fullscreen": "Toggle fullscreen pada window aktif",
+      "close": "Tutup window aktif",
+      "mouse_move": "Geser window di bawah kursor",
+      "mouse_resize": "Resize window di bawah kursor",
+      "screenshot": "Simpan screenshot fullscreen atau area ke ~/Pictures/Screenshots",
+      "audio": "Atur volume speaker atau toggle mute audio dan mikrofon",
+      "media": "Play atau pause media dan pindah track",
+      "brightness": "Naikkan atau turunkan brightness monitor",
+      "lock": "Kunci sesi lewat curve-hotkey",
+      "exit": "Keluar dari curvewm atau curvewm-x11 dan akhiri sesi desktop",
+      "tty": "Pindah ke virtual console TTY1 sampai TTY6"
+    }
+  },
+  "wifi_bt": {
+    "heading": "Wi-Fi dan Bluetooth",
+    "p1": "Package curvenet menyediakan TUI buat setup jaringan dan Bluetooth tanpa perlu edit file konfigurasi manual. Jalankan netui untuk scan jaringan Wi-Fi, memasukkan passphrase, dan cek interface kabel. Jalankan bttui untuk menyalakan adapter, scan, pair, dan connect perangkat Bluetooth."
+  },
+  "graphics": {
+    "heading": "Driver grafis dan akselerasi browser",
+    "p1": "Kartu grafis Intel dan AMD, termasuk software fallback rendering, ditangani oleh Mesa di repo core. Mesa di-build dengan GLVND supaya implementasi OpenGL dan EGL dari berbagai vendor bisa jalan berdampingan di sistem yang sama.",
+    "p2": "Untuk kartu NVIDIA, stack driver proprietary diunggah di repo extra dan bisa di-install lewat repoc-extra install nvidia. Karena GLVND meneruskan panggilan ke driver yang aktif dan lovelibc punya kompatibilitas ABI glibc built-in, library userland NVIDIA dan web browser Linux prebuilt seperti Firefox bisa langsung jalan di host dengan akselerasi hardware OpenGL, Vulkan, dan decode video."
+  }
+}

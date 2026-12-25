@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "Desktop - Curve Linux",
+    "desc": "Graphical sessions on Curve Linux with ly, curvewm on Wayland, curvewm-x11 on yserver, curve-shell, curvenet, Mesa, and NVIDIA drivers."
+  },
+  "h1": "Desktop",
+  "intro": {
+    "p1": "Curve Linux keeps its graphical stack small and separates the Wayland and X11 session paths clearly. On systems with the desktop packages installed, ly provides a console display manager on the TTY where you can pick a Wayland or X11 session and log in.",
+    "p2": "If you prefer not to run a display manager, you can start either session directly from a login shell. Make sure the seatd service is running and your user belongs to the seat, video, audio, and input groups."
+  },
+  "sessions": {
+    "heading": "Wayland and X11 sessions",
+    "p1": "The default Wayland session runs curvewm, a small compositor written on top of wlroots, pixman, fcft, libpng, and libxkbcommon, paired with foot for the terminal and fuzzel for launcher prompts. If you need to run X11 programs inside a Wayland session, install xorg-xwayland from the extra repository; curvewm enables XWayland support once it is present, or you can run yserver rootlessly via curvewm -y.",
+    "p2": "For a native X11 session, starty launches yserver together with curvewm-x11, using st for the terminal and dmenu for launcher prompts. Both curvewm and curvewm-x11 use frameless windows, ten workspaces, a three-mode layout engine (master-stack, gapless, and floating), and the same top status bar and default keybindings so switching between Wayland and X11 does not change window management.",
+    "p3": "Alongside either session, curve-shell provides the application menu, quick settings, calendar, wallpaper picker, window actions menu, and bottom-right radial dock, while curve-palette provides a searchable command palette over installed applications and desktop actions. The curve-themes package handles dark and light mode switching via curve-theme, updating the window manager, curve-shell, open foot and st terminals, notifications, and GTK and Qt applications together."
+  },
+  "shortcuts": {
+    "heading": "Default keyboard shortcuts",
+    "th_shortcut": "Shortcut",
+    "th_action": "Action",
+    "items": {
+      "terminal": "Open terminal (foot on Wayland, st on X11)",
+      "app_menu": "Open or close the curve-shell application menu",
+      "quick_settings": "Open or close curve-shell quick settings",
+      "palette": "Open the command palette (curve-palette, falling back to fuzzel or dmenu_run)",
+      "ws_switch": "Switch to workspace 1 through 10",
+      "ws_move": "Move the focused window to workspace 1 through 10",
+      "layout": "Cycle layout mode across master-stack, gapless, and floating",
+      "focus_cycle": "Cycle focus across windows on the active workspace (Alt+J and Alt+Tab next, Alt+K previous)",
+      "master_ratio": "Decrease or increase the master pane split ratio",
+      "master_promote": "Promote the focused window to the master slot",
+      "monitor_focus": "Focus the previous or next connected monitor",
+      "monitor_move": "Move the focused window to the previous or next connected monitor",
+      "maximize": "Toggle maximize on the focused window",
+      "fullscreen": "Toggle fullscreen on the focused window",
+      "close": "Close the focused window",
+      "mouse_move": "Move the window under the pointer",
+      "mouse_resize": "Resize the window under the pointer",
+      "screenshot": "Save a full-screen or region screenshot to ~/Pictures/Screenshots",
+      "audio": "Adjust speaker volume or toggle audio and microphone mute",
+      "media": "Play or pause media and skip tracks",
+      "brightness": "Increase or decrease monitor brightness",
+      "lock": "Lock the session via curve-hotkey",
+      "exit": "Exit curvewm or curvewm-x11 and end the desktop session",
+      "tty": "Switch to virtual console TTY1 through TTY6"
+    }
+  },
+  "wifi_bt": {
+    "heading": "Wi-Fi and Bluetooth",
+    "p1": "The curvenet package provides terminal interfaces for setting up networking and Bluetooth without editing configuration files by hand. Run netui to scan Wi-Fi networks, enter passphrases, and inspect wired interfaces. Run bttui to power on adapters, scan, pair, and connect Bluetooth devices."
+  },
+  "graphics": {
+    "heading": "Graphics drivers and browser acceleration",
+    "p1": "Intel and AMD graphics cards, along with software fallback rendering, are handled by Mesa in the core repository. Mesa is built against GLVND so vendor OpenGL and EGL implementations can coexist on the same system.",
+    "p2": "For NVIDIA cards, the proprietary driver stack is packaged in the extra repository and can be installed with repoc-extra install nvidia. Because GLVND dispatches calls to the active driver and lovelibc provides built-in glibc ABI compatibility, the NVIDIA userland libraries and prebuilt Linux web browsers such as Firefox run directly on the host with hardware OpenGL, Vulkan, and video decode acceleration."
+  }
+}

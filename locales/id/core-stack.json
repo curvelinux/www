@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Core Stack - Curve Linux",
+    "desc": "Perbandingan core stack Curve Linux dengan distro GNU/systemd dan distro musl."
+  },
+  "h1": "Core Stack",
+  "intro": "Kebanyakan distro Linux memakai fondasi yang sama: glibc, GCC, GNU userland, Bash, dan systemd. Distro musl seperti Alpine mengganti glibc dan GNU coreutils dengan musl dan BusyBox, tapi masih memakai GCC dan build tools GPL. Curve mengganti base stack-nya dengan komponen berlisensi permisif sambil tetap menjaga kompatibilitas dengan prebuilt Linux x86_64 binary.",
+  "comparison": {
+    "heading": "Perbandingan per subsistem",
+    "th_subsystem": "Subsistem",
+    "th_curve": "Curve Linux Core",
+    "th_gnu": "Distro GNU/systemd",
+    "th_musl": "Distro musl",
+    "rows": {
+      "libc": {
+        "name": "C library",
+        "curve": "lovelibc dengan kompatibilitas ABI glibc built-in buat prebuilt binary dan driver NVIDIA",
+        "gnu": "GNU glibc",
+        "musl": "musl standar (perlu shim eksternal atau container buat binary glibc)"
+      },
+      "toolchain": {
+        "name": "Toolchain"
+      },
+      "userland": {
+        "name": "Userland dan shell",
+        "musl": "BusyBox dan ash"
+      },
+      "init": {
+        "name": "Init dan supervisi",
+        "curve": "runit dan runit-curve (rsv, svlog, runsvdir-user)",
+        "musl": "OpenRC dan BusyBox init"
+      },
+      "devices": {
+        "name": "Device handling",
+        "curve": "mdevd dan plugd",
+        "gnu": "systemd-udevd dan libudev",
+        "musl": "BusyBox mdev atau eudev"
+      },
+      "fs": {
+        "name": "Root filesystem",
+        "curve": "KestrelFS (filesystem Linux log-structured 64-bit dengan dual checkpoint, roll-forward recovery, dan checksum metadata/data)"
+      },
+      "pkg": {
+        "name": "Package dan build tools",
+        "musl": "apk-tools, GNU make, gettext, dan texinfo"
+      },
+      "net": {
+        "name": "Network dan waktu",
+        "gnu": "NetworkManager, BlueZ, chrony atau systemd-timesyncd",
+        "musl": "ifupdown-ng, wpa_supplicant, BusyBox ntpd atau chrony"
+      },
+      "desktop": {
+        "name": "Display dan desktop",
+        "curve": "ly, curvewm (Wayland dan X11), yserver, wlroots, seatd, foot, st",
+        "gnu": "GDM/SDDM, X.Org, Mutter atau KWin",
+        "musl": "Package desktop opsional di repo community"
+      },
+      "boot": {
+        "name": "Bootloader dan TLS",
+        "gnu": "GRUB, Linux-PAM, OpenSSH, OpenSSL atau GnuTLS",
+        "musl": "syslinux atau GRUB, OpenSSH, OpenSSL"
+      }
+    }
+  },
+  "notes": {
+    "heading": "Catatan soal komponen utama",
+    "p1": "Distro musl biasa umumnya kesulitan menjalankan software glibc prebuilt seperti build resmi Firefox, AppImage, dan driver NVIDIA proprietary. lovelibc menangani dua peran sekaligus dalam satu library: package Curve di-link ke lovelibc native, sementara kompatibilitas ABI glibc built-in-nya bikin prebuilt binary dan library grafis vendor bisa langsung jalan di host.",
+    "p2": "Build system upstream sering memanggil gmake, m4, yacc, msgfmt, dan makeinfo. Daripada memakai GNU gettext, texinfo, bison, dan gmake di core, Curve menyertakan bmake, om4, byacc, msgc, dan texforge supaya package bisa di-compile secara native tanpa build tools berlisensi copyleft.",
+    "p3": "Untuk urusan sistem, runit dan runit-curve menyimpan service sebagai shell script ringkas di bawah runsv, dipasangkan dengan mdevd dan plugd buat event device. curvenet menyediakan TUI di atas dhcpcd dan wpa_supplicant, openntpd menyinkronkan jam, Limine me-load kernel, dan ly menjalankan curvewm di Wayland atau curvewm di yserver untuk X11."
+  }
+}

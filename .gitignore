@@ -1,0 +1,19 @@
+# bin
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local env / secrets
+.env
+.env.*
+
+# IDE & OS files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/

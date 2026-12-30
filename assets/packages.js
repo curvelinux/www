@@ -9,6 +9,7 @@
     loadFailed: "Failed to load package metadata: {error}",
     metadataUnavailable: "Metadata unavailable.",
     allLicenses: "All licenses",
+    allGroups: "All groups",
     cachedLocally: "Cached locally ({time})",
     liveFromSources: "Live from GitLab + HF ({time})",
     showingCount: "Showing {shown} of {total} packages",
@@ -29,6 +30,7 @@
     thDescription: "Description",
     thUpstreamUrl: "Upstream URL",
     thLicense: "License",
+    thGroups: "Groups",
     thArchitecture: "Architecture",
     thDepends: "Depends",
     thMakedepends: "Makedepends",
@@ -48,7 +50,7 @@
     });
   }
 
-  var CACHE_KEY = "curve_pkg_index_v1";
+  var CACHE_KEY = "curve_pkg_index_v2";
   var DETAIL_PREFIX = "curve_pkg_detail_v1:";
   var CACHE_TTL_MS = 30 * 60 * 1000;
   var PAGE_SIZE = 50;
@@ -68,6 +70,7 @@
   var elForm = document.getElementById("pkg-filter-form");
   var elQuery = document.getElementById("pkg-query");
   var elRepo = document.getElementById("pkg-repo");
+  var elGroup = document.getElementById("pkg-group");
   var elLicense = document.getElementById("pkg-license");
   var elBin = document.getElementById("pkg-bin");
   var elRefresh = document.getElementById("pkg-refresh");
@@ -169,6 +172,7 @@
         license: cols[3] || "",
         path: cols[4],
         sha256: cols[5] || "",
+        groups: cols[6] ? cols[6].trim().split(/\s+/).filter(Boolean) : [],
         bins: []
       });
     }
@@ -265,6 +269,7 @@
             license: "",
             path: "",
             sha256: "",
+            groups: [],
             bins: [bin]
           });
         }
@@ -344,6 +349,30 @@
     if (prev && counts[prev]) elLicense.value = prev;
   }
 
+  function populateGroupFilter() {
+    if (!elGroup) return;
+    var prev = elGroup.value;
+    var counts = Object.create(null);
+    for (var i = 0; i < state.packages.length; i++) {
+      var grps = state.packages[i].groups;
+      if (!grps || !grps.length) continue;
+      for (var g = 0; g < grps.length; g++) {
+        var gn = grps[g];
+        if (gn) counts[gn] = (counts[gn] || 0) + 1;
+      }
+    }
+    var list = Object.keys(counts).sort(function (a, b) {
+      return a < b ? -1 : (a > b ? 1 : 0);
+    });
+    var opts = ['<option value="all">' + escapeHtml(tr("allGroups")) + "</option>"];
+    for (var j = 0; j < list.length; j++) {
+      var nm = list[j];
+      opts.push('<option value="' + escapeHtml(nm) + '">' + escapeHtml(nm) + " (" + counts[nm] + ")</option>");
+    }
+    elGroup.innerHTML = opts.join("");
+    if (prev && counts[prev]) elGroup.value = prev;
+  }
+
   function indexLoaded() {
     state.byName = Object.create(null);
     for (var i = 0; i < state.packages.length; i++) {
@@ -352,6 +381,7 @@
         state.byName[p.name] = p;
       }
     }
+    populateGroupFilter();
     populateLicenseFilter();
     var stamp = new Date(state.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     elCacheInfo.textContent = state.fromCache
@@ -363,6 +393,7 @@
   function applyFilters() {
     var q = elQuery.value.trim().toLowerCase();
     var repo = elRepo.value;
+    var grp = elGroup ? elGroup.value : "all";
     var lic = elLicense.value;
     var bin = elBin.value;
 
@@ -370,10 +401,11 @@
     for (var i = 0; i < state.packages.length; i++) {
       var p = state.packages[i];
       if (repo !== "all" && p.repo !== repo) continue;
+      if (grp !== "all" && (!p.groups || p.groups.indexOf(grp) === -1)) continue;
       if (bin === "bin" && (!p.bins || p.bins.length === 0)) continue;
       if (lic !== "all" && p.license.indexOf(lic) === -1) continue;
       if (q) {
-        var hay = (p.name + " " + p.version + " " + p.license + " " + p.repo).toLowerCase();
+        var hay = (p.name + " " + p.version + " " + p.license + " " + p.repo + " " + (p.groups ? p.groups.join(" ") : "")).toLowerCase();
         if (hay.indexOf(q) === -1) continue;
       }
       out.push(p);
@@ -479,6 +511,17 @@
     });
   }
 
+  function renderGroupLinks(grps) {
+    if (!grps || !grps.length) return "-";
+    var out = [];
+    for (var i = 0; i < grps.length; i++) {
+      var g = grps[i];
+      if (!g) continue;
+      out.push('<a href="?group=' + encodeURIComponent(g) + '" data-group="' + escapeHtml(g) + '">' + escapeHtml(g) + "</a>");
+    }
+    return out.length ? out.join(" ") : "-";
+  }
+
   function renderDetail(pkgName) {
     var pkg = state.byName[pkgName];
     elList.classList.add("pkg-hidden");
@@ -533,6 +576,7 @@
         "<tr><th>" + escapeHtml(tr("thDescription")) + '</th><td id="pd-desc">' + escapeHtml(tr("loadingPkgbuild")) + "</td></tr>" +
         "<tr><th>" + escapeHtml(tr("thUpstreamUrl")) + '</th><td id="pd-url">-</td></tr>' +
         "<tr><th>" + escapeHtml(tr("thLicense")) + '</th><td id="pd-lic">' + escapeHtml(pkg.license || "-") + "</td></tr>" +
+        "<tr><th>" + escapeHtml(tr("thGroups")) + '</th><td id="pd-groups">' + renderGroupLinks(pkg.groups) + "</td></tr>" +
         "<tr><th>" + escapeHtml(tr("thArchitecture")) + '</th><td id="pd-arch">x86_64</td></tr>' +
         "<tr><th>" + escapeHtml(tr("thDepends")) + '</th><td id="pd-deps">-</td></tr>' +
         "<tr><th>" + escapeHtml(tr("thMakedepends")) + '</th><td id="pd-mdeps">-</td></tr>' +
@@ -561,6 +605,10 @@
           '<a href="' + escapeHtml(m.url) + '" rel="noopener">' + escapeHtml(m.url) + "</a>";
       }
       if (m.license) document.getElementById("pd-lic").textContent = m.license;
+      if (m.groups) {
+        var gEl = document.getElementById("pd-groups");
+        if (gEl) gEl.innerHTML = renderGroupLinks(m.groups.split(/\s+/).filter(Boolean));
+      }
       if (m.arch) document.getElementById("pd-arch").textContent = m.arch;
       document.getElementById("pd-deps").innerHTML = renderDepLinks(m.depends);
       document.getElementById("pd-mdeps").innerHTML = renderDepLinks(m.makedepends);
@@ -590,6 +638,7 @@
     } else {
       if (params.query) sp.set("query", params.query);
       if (params.repo && params.repo !== "all") sp.set("repo", params.repo);
+      if (params.group && params.group !== "all") sp.set("group", params.group);
     }
     var qs = sp.toString();
     return window.location.pathname + (qs ? "?" + qs : "");
@@ -609,7 +658,8 @@
   function navigateToQuery(q, push) {
     state.lastQuery = q || "";
     elQuery.value = state.lastQuery;
-    var url = buildUrl({ query: state.lastQuery, repo: elRepo.value });
+    var grp = elGroup ? elGroup.value : "all";
+    var url = buildUrl({ query: state.lastQuery, repo: elRepo.value, group: grp });
     if (push) {
       window.history.pushState({ query: state.lastQuery }, "", url);
     } else {
@@ -624,10 +674,21 @@
     var pkg = sp.get("pkg");
     var q = sp.get("query") || "";
     var repo = sp.get("repo") || "all";
+    var grp = sp.get("group") || "all";
     if (repo === "core" || repo === "extra") {
       elRepo.value = repo;
     } else {
       elRepo.value = "all";
+    }
+    if (elGroup) {
+      var hasGrp = false;
+      for (var i = 0; i < elGroup.options.length; i++) {
+        if (elGroup.options[i].value === grp) {
+          hasGrp = true;
+          break;
+        }
+      }
+      elGroup.value = hasGrp ? grp : "all";
     }
     if (pkg) {
       renderDetail(pkg);
@@ -637,7 +698,7 @@
       elQuery.value = q;
       document.title = tr("pageTitle");
       applyFilters();
-      if (q) scrollToBrowser();
+      if (q || (elGroup && elGroup.value !== "all")) scrollToBrowser();
     }
   }
 
@@ -653,6 +714,12 @@
   elRepo.addEventListener("change", function () {
     navigateToQuery(elQuery.value.trim(), false);
   });
+
+  if (elGroup) {
+    elGroup.addEventListener("change", function () {
+      navigateToQuery(elQuery.value.trim(), false);
+    });
+  }
 
   elLicense.addEventListener("change", function () {
     applyFilters();
@@ -682,6 +749,15 @@
   });
 
   elApp.addEventListener("click", function (ev) {
+    var ag = ev.target.closest ? ev.target.closest("a[data-group]") : null;
+    if (ag && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey) {
+      ev.preventDefault();
+      if (elGroup) elGroup.value = ag.getAttribute("data-group");
+      elQuery.value = "";
+      navigateToQuery("", true);
+      scrollToBrowser();
+      return;
+    }
     var a = ev.target.closest ? ev.target.closest("a[data-pkg]") : null;
     if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     ev.preventDefault();

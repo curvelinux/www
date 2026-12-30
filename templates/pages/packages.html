@@ -13,6 +13,7 @@
       <p>{{repoc.p1}}</p>
       <pre>repoc -Syu
 repoc -Ss mesa
+repoc -Sg base-devel
 repoc -S foot fuzzel
 repoc -R foot
 repoc -Qi lovelibc
@@ -21,6 +22,7 @@ repoc -Qk</pre>
       <h2>{{repoc_extra.heading}}</h2>
       <p>{{repoc_extra.p1}}</p>
       <pre>repoc-extra sync
+repoc-extra groups
 repoc-extra search firefox
 repoc-extra info nvidia
 repoc-extra install firefox-bin
@@ -76,6 +78,9 @@ sudo repoc -U ./hello-1.0.0-1-x86_64.pkg.tar.zst</pre>
             <option value="all">{{browser.all_repos}}</option>
             <option value="core">core</option>
             <option value="extra">extra</option>
+          </select>
+          <select id="pkg-group" aria-label="{{browser.group_aria}}">
+            <option value="all">{{browser.all_groups}}</option>
           </select>
           <select id="pkg-license" aria-label="{{browser.license_aria}}">
             <option value="all">{{browser.all_licenses}}</option>
